@@ -544,31 +544,42 @@ def _edit_distance(a: str, b: str, cap: int = 3) -> int:
 
 
 def suggest_spelling(word: str, limit: int = 3) -> list[str]:
-    """给拼错的词找候选：先按前缀捞，再算编辑距离。"""
+    """给拼错的词找候选：先按前缀捞高频词，再算编辑距离。"""
     w = word.lower()
     if len(w) < 3:
         return []
+
+    # recieves 这种"错词还带了变形"的，先把可能的词尾去掉再比
+    variants = {w}
+    for suf in ("s", "es", "ed", "ing", "ly", "er", "est"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            variants.add(w[: -len(suf)])
+
     try:
         con = _conn()
         cands = []
-        for prefix_len in (3, 2):
+        for prefix_len in (4, 3, 2):
             if len(w) <= prefix_len:
                 continue
+            # 必须给 ORDER BY：不排序时拿到的是插入顺序，高频词根本挤不进前几十个
             rows = con.execute(
-                "SELECT word FROM dict WHERE word LIKE ? LIMIT 40",
+                "SELECT word FROM dict WHERE word LIKE ? "
+                "ORDER BY collins DESC, (frq = 0), frq LIMIT 60",
                 (w[:prefix_len] + "%",),
             ).fetchall()
             cands.extend(r["word"] for r in rows)
-            if len(cands) >= 20:
+            if len(cands) >= 40:
                 break
     except sqlite3.Error:
         return []
 
     scored = []
     for c in set(cands):
-        d = _edit_distance(w, c)
-        if d <= 2:
-            scored.append((d, c))
+        if len(c) < 3:
+            continue
+        best = min(_edit_distance(v, c) for v in variants)
+        if best <= 2:
+            scored.append((best, c))
     scored.sort(key=lambda x: (x[0], abs(len(x[1]) - len(w)), x[1]))
     return [c for _, c in scored[:limit]]
 
