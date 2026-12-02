@@ -619,6 +619,24 @@ function renderLocalLookup(d) {
   const tags = (d.tags || []).map((t) => `<span class="tag-exam">${esc(t)}</span>`).join('');
   const forms = (d.forms || []).map((f) => `${esc(f.label)} ${esc(f.form)}`).join(' · ');
 
+  const examples = (d.examples || []).map((x) => `
+    <div class="lk-ex">
+      <span class="en">${esc(x.en || '')}</span>
+      <span class="zh">${esc(x.zh || '')}</span>
+    </div>`).join('');
+
+  const cols = (d.collocations || []);
+  const collocations = cols.length
+    ? `<p class="lk-sub">常见搭配</p><div class="lk-tags">${cols.map((c) => `<span>${esc(c)}</span>`).join('')}</div>`
+    : '';
+
+  // 只有缺搭配时才提示去生成，避免已经有数据还催人点
+  const missing = (!cols.length && d.can_enrich) ? `
+    <div class="lk-missing">
+      <span>常见搭配 · 例句　尚未生成</span>
+      <button type="button" class="lk-enrich" data-enrich="1">用 AI 生成例句和搭配</button>
+    </div>` : '';
+
   return `
     <div class="lk-head">
       <span class="lk-word">${esc(d.head || d.query || '')}</span>
@@ -629,12 +647,11 @@ function renderLocalLookup(d) {
     ${d.matched ? `<p class="lk-matched">由 ${esc(d.matched)} 变化而来</p>` : ''}
     ${entries}
     ${defs ? `<div class="lk-defs">${defs}</div>` : ''}
+    ${examples ? `<p class="lk-sub">例句</p>${examples}` : ''}
+    ${collocations}
     ${tags ? `<div class="lk-tags lk-tags-tight">${tags}</div>` : ''}
     ${forms ? `<p class="lk-forms">${forms}</p>` : ''}
-    <div class="lk-missing">
-      <span>例句 · 常见搭配 · 考点　尚未生成</span>
-      <button type="button" class="lk-enrich" data-enrich="1">用 AI 生成例句和搭配</button>
-    </div>`;
+    ${missing}`;
 }
 
 function renderCnCandidates(d) {

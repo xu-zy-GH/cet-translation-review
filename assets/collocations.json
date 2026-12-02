@@ -1,0 +1,4896 @@
+{
+ "version": 1,
+ "source": "handcrafted",
+ "count": 452,
+ "words": {
+  "culture": {
+   "c": [
+    "traditional culture",
+    "popular culture",
+    "culture shock",
+    "a culture of innovation",
+    "cultural exchange"
+   ],
+   "e": [
+    "Chinese culture has a long history and a profound heritage.",
+    "中国文化历史悠久，底蕴深厚。"
+   ]
+  },
+  "cultural": {
+   "c": [
+    "cultural heritage",
+    "cultural identity",
+    "cultural diversity",
+    "cultural exchange"
+   ],
+   "e": [
+    "The festival reflects the cultural identity of the region.",
+    "这个节日反映了该地区的文化认同。"
+   ]
+  },
+  "tradition": {
+   "c": [
+    "a long tradition",
+    "break with tradition",
+    "by tradition",
+    "in the tradition of"
+   ],
+   "e": [
+    "It is a tradition to eat dumplings during the Spring Festival.",
+    "春节吃饺子是一个传统。"
+   ]
+  },
+  "traditional": {
+   "c": [
+    "traditional culture",
+    "traditional festival",
+    "traditional values",
+    "traditional medicine"
+   ],
+   "e": [
+    "Traditional festivals are an important part of Chinese culture.",
+    "传统节日是中国文化的重要组成部分。"
+   ]
+  },
+  "heritage": {
+   "c": [
+    "cultural heritage",
+    "world heritage",
+    "national heritage",
+    "preserve heritage"
+   ],
+   "e": [
+    "We have a duty to protect our cultural heritage.",
+    "我们有责任保护我们的文化遗产。"
+   ]
+  },
+  "legacy": {
+   "c": [
+    "cultural legacy",
+    "leave a legacy",
+    "a lasting legacy",
+    "historical legacy"
+   ],
+   "e": [
+    "The ancient city left a rich cultural legacy.",
+    "这座古城留下了丰富的文化遗存。"
+   ]
+  },
+  "custom": {
+   "c": [
+    "local custom",
+    "social custom",
+    "follow a custom",
+    "traditional custom"
+   ],
+   "e": [
+    "It is a local custom to give children lucky money.",
+    "给孩子压岁钱是当地的习俗。"
+   ]
+  },
+  "civilization": {
+   "c": [
+    "ancient civilization",
+    "human civilization",
+    "the cradle of civilization"
+   ],
+   "e": [
+    "The Yellow River is the cradle of Chinese civilization.",
+    "黄河是中华文明的摇篮。"
+   ]
+  },
+  "ancestor": {
+   "c": [
+    "ancestor worship",
+    "distant ancestor",
+    "honor one's ancestors"
+   ],
+   "e": [
+    "People visit graves to honor their ancestors.",
+    "人们扫墓以祭奠祖先。"
+   ]
+  },
+  "ritual": {
+   "c": [
+    "religious ritual",
+    "daily ritual",
+    "perform a ritual"
+   ],
+   "e": [
+    "Tea drinking is more than a ritual; it is a way of life.",
+    "饮茶不只是一种仪式，更是一种生活方式。"
+   ]
+  },
+  "ceremony": {
+   "c": [
+    "opening ceremony",
+    "wedding ceremony",
+    "hold a ceremony"
+   ],
+   "e": [
+    "The opening ceremony attracted thousands of visitors.",
+    "开幕式吸引了数千名观众。"
+   ]
+  },
+  "symbol": {
+   "c": [
+    "a symbol of",
+    "symbol of status",
+    "national symbol"
+   ],
+   "e": [
+    "The dragon is a symbol of power and good fortune.",
+    "龙是权力和好运的象征。"
+   ]
+  },
+  "embody": {
+   "c": [
+    "embody the spirit",
+    "embody a value",
+    "embody an idea"
+   ],
+   "e": [
+    "The building embodies the spirit of the era.",
+    "这座建筑体现了那个时代的精神。"
+   ]
+  },
+  "convey": {
+   "c": [
+    "convey a message",
+    "convey meaning",
+    "convey gratitude"
+   ],
+   "e": [
+    "Music can convey emotions that words cannot.",
+    "音乐能传达语言无法表达的情感。"
+   ]
+  },
+  "preserve": {
+   "c": [
+    "preserve tradition",
+    "preserve culture",
+    "preserve the environment"
+   ],
+   "e": [
+    "We should preserve these traditional crafts.",
+    "我们应该保护这些传统工艺。"
+   ]
+  },
+  "inherit": {
+   "c": [
+    "inherit a tradition",
+    "inherit from",
+    "inherit a fortune"
+   ],
+   "e": [
+    "He inherited the craft from his grandfather.",
+    "他从祖父那里继承了这门手艺。"
+   ]
+  },
+  "flourish": {
+   "c": [
+    "flourish in",
+    "arts flourish",
+    "flourish as"
+   ],
+   "e": [
+    "Trade flourished along the ancient Silk Road.",
+    "古代丝绸之路沿线的贸易十分繁荣。"
+   ]
+  },
+  "thrive": {
+   "c": [
+    "thrive on",
+    "businesses thrive",
+    "thrive in"
+   ],
+   "e": [
+    "Small shops thrive in this neighborhood.",
+    "小店铺在这个社区生意兴隆。"
+   ]
+  },
+  "decline": {
+   "c": [
+    "decline in",
+    "a sharp decline",
+    "decline rapidly"
+   ],
+   "e": [
+    "The number of visitors declined sharply last year.",
+    "去年游客数量急剧下降。"
+   ]
+  },
+  "vanish": {
+   "c": [
+    "vanish from",
+    "vanish into",
+    "gradually vanish"
+   ],
+   "e": [
+    "Many traditional skills are vanishing.",
+    "许多传统技艺正在消失。"
+   ]
+  },
+  "identity": {
+   "c": [
+    "cultural identity",
+    "national identity",
+    "a sense of identity"
+   ],
+   "e": [
+    "Language is closely tied to cultural identity.",
+    "语言与文化认同密切相关。"
+   ]
+  },
+  "origin": {
+   "c": [
+    "the origin of",
+    "place of origin",
+    "trace the origin"
+   ],
+   "e": [
+    "The origin of the festival dates back centuries.",
+    "这个节日的起源可以追溯到几个世纪前。"
+   ]
+  },
+  "myth": {
+   "c": [
+    "ancient myth",
+    "a common myth",
+    "Greek myth"
+   ],
+   "e": [
+    "The story is based on an ancient myth.",
+    "这个故事源于一个古老的神话。"
+   ]
+  },
+  "legend": {
+   "c": [
+    "ancient legend",
+    "legend has it that",
+    "a living legend"
+   ],
+   "e": [
+    "Legend has it that the lake was formed by a dragon.",
+    "传说这个湖是一条龙形成的。"
+   ]
+  },
+  "folklore": {
+   "c": [
+    "traditional folklore",
+    "folklore studies"
+   ],
+   "e": [
+    "These songs are part of local folklore.",
+    "这些歌曲是当地民间文化的一部分。"
+   ]
+  },
+  "art": {
+   "c": [
+    "works of art",
+    "art exhibition",
+    "modern art"
+   ],
+   "e": [
+    "The museum houses a fine collection of art.",
+    "博物馆收藏着精美的艺术品。"
+   ]
+  },
+  "craft": {
+   "c": [
+    "traditional craft",
+    "handicraft",
+    "craft skills"
+   ],
+   "e": [
+    "Paper cutting is a traditional Chinese craft.",
+    "剪纸是中国的一项传统工艺。"
+   ]
+  },
+  "literature": {
+   "c": [
+    "classical literature",
+    "modern literature",
+    "literature review"
+   ],
+   "e": [
+    "He is deeply interested in classical literature.",
+    "他对古典文学有浓厚兴趣。"
+   ]
+  },
+  "poetry": {
+   "c": [
+    "classical poetry",
+    "write poetry",
+    "poetry reading"
+   ],
+   "e": [
+    "Tang poetry is admired worldwide.",
+    "唐诗受到全世界的推崇。"
+   ]
+  },
+  "philosophy": {
+   "c": [
+    "life philosophy",
+    "ancient philosophy",
+    "philosophy of life"
+   ],
+   "e": [
+    "Confucius shaped Chinese philosophy.",
+    "孔子塑造了中国哲学。"
+   ]
+  },
+  "belief": {
+   "c": [
+    "religious belief",
+    "a belief in",
+    "hold a belief"
+   ],
+   "e": [
+    "Different regions hold different beliefs.",
+    "不同地区有不同的信仰。"
+   ]
+  },
+  "faith": {
+   "c": [
+    "keep faith",
+    "lose faith",
+    "faith in"
+   ],
+   "e": [
+    "We must keep faith with our traditions.",
+    "我们必须信守我们的传统。"
+   ]
+  },
+  "value": {
+   "c": [
+    "traditional values",
+    "core values",
+    "value for money"
+   ],
+   "e": [
+    "Family values remain important in China.",
+    "家庭观念在中国依然重要。"
+   ]
+  },
+  "moral": {
+   "c": [
+    "moral standards",
+    "moral values",
+    "moral obligation"
+   ],
+   "e": [
+    "The story teaches a moral lesson.",
+    "这个故事教人一个道理。"
+   ]
+  },
+  "spirit": {
+   "c": [
+    "national spirit",
+    "team spirit",
+    "in high spirits"
+   ],
+   "e": [
+    "The festival reflects the spirit of unity.",
+    "这个节日体现了团结的精神。"
+   ]
+  },
+  "ethnic": {
+   "c": [
+    "ethnic minority",
+    "ethnic group",
+    "ethnic culture"
+   ],
+   "e": [
+    "China has 55 ethnic minorities.",
+    "中国有 55 个少数民族。"
+   ]
+  },
+  "minority": {
+   "c": [
+    "ethnic minority",
+    "a small minority",
+    "minority group"
+   ],
+   "e": [
+    "The region is home to several minorities.",
+    "该地区居住着几个少数民族。"
+   ]
+  },
+  "regional": {
+   "c": [
+    "regional culture",
+    "regional difference",
+    "regional development"
+   ],
+   "e": [
+    "Regional cultures vary greatly across the country.",
+    "全国各地的地域文化差异很大。"
+   ]
+  },
+  "native": {
+   "c": [
+    "native language",
+    "native place",
+    "native speaker"
+   ],
+   "e": [
+    "She returned to her native place after retirement.",
+    "退休后她回到了故乡。"
+   ]
+  },
+  "ancient": {
+   "c": [
+    "ancient times",
+    "ancient civilization",
+    "in ancient China"
+   ],
+   "e": [
+    "The Great Wall was built in ancient times.",
+    "长城建于古代。"
+   ]
+  },
+  "contemporary": {
+   "c": [
+    "contemporary art",
+    "contemporary society",
+    "contemporary life"
+   ],
+   "e": [
+    "The gallery focuses on contemporary art.",
+    "这家画廊专注于当代艺术。"
+   ]
+  },
+  "classic": {
+   "c": [
+    "a classic example",
+    "classic work",
+    "a modern classic"
+   ],
+   "e": [
+    "This novel is a classic of modern literature.",
+    "这部小说是现代文学的经典。"
+   ]
+  },
+  "masterpiece": {
+   "c": [
+    "a masterpiece of",
+    "literary masterpiece"
+   ],
+   "e": [
+    "The painting is considered a masterpiece.",
+    "这幅画被认为是杰作。"
+   ]
+  },
+  "aesthetic": {
+   "c": [
+    "aesthetic value",
+    "aesthetic taste",
+    "aesthetic appeal"
+   ],
+   "e": [
+    "The garden has great aesthetic value.",
+    "这座园林具有很高的审美价值。"
+   ]
+  },
+  "influence": {
+   "c": [
+    "have an influence on",
+    "under the influence of",
+    "exert influence"
+   ],
+   "e": [
+    "Western culture has influenced young people.",
+    "西方文化影响了年轻人。"
+   ]
+  },
+  "exchange": {
+   "c": [
+    "cultural exchange",
+    "exchange ideas",
+    "in exchange for"
+   ],
+   "e": [
+    "Cultural exchange promotes mutual understanding.",
+    "文化交流促进相互理解。"
+   ]
+  },
+  "integration": {
+   "c": [
+    "social integration",
+    "cultural integration",
+    "economic integration"
+   ],
+   "e": [
+    "The city is known for its cultural integration.",
+    "这座城市以文化融合著称。"
+   ]
+  },
+  "diversity": {
+   "c": [
+    "cultural diversity",
+    "biological diversity",
+    "a diversity of"
+   ],
+   "e": [
+    "Cultural diversity makes the world colorful.",
+    "文化多样性让世界丰富多彩。"
+   ]
+  },
+  "uniqueness": {
+   "c": [
+    "the uniqueness of",
+    "cultural uniqueness"
+   ],
+   "e": [
+    "The uniqueness of the craft attracts tourists.",
+    "这项工艺的独特性吸引了游客。"
+   ]
+  },
+  "authenticity": {
+   "c": [
+    "cultural authenticity",
+    "verify authenticity"
+   ],
+   "e": [
+    "Visitors value the authenticity of the experience.",
+    "游客看重体验的真实性。"
+   ]
+  },
+  "festival": {
+   "c": [
+    "traditional festival",
+    "celebrate a festival",
+    "festival season"
+   ],
+   "e": [
+    "The Spring Festival is the most important festival in China.",
+    "春节是中国最重要的节日。"
+   ]
+  },
+  "holiday": {
+   "c": [
+    "public holiday",
+    "holiday season",
+    "on holiday"
+   ],
+   "e": [
+    "The National Day holiday lasts seven days.",
+    "国庆假期长达七天。"
+   ]
+  },
+  "celebrate": {
+   "c": [
+    "celebrate a festival",
+    "celebrate success",
+    "celebrate with"
+   ],
+   "e": [
+    "Families gather to celebrate the New Year.",
+    "家人团聚庆祝新年。"
+   ]
+  },
+  "celebration": {
+   "c": [
+    "in celebration of",
+    "hold a celebration",
+    "public celebration"
+   ],
+   "e": [
+    "Fireworks lit up the sky in celebration.",
+    "烟花照亮天空以示庆祝。"
+   ]
+  },
+  "festive": {
+   "c": [
+    "festive atmosphere",
+    "festive season",
+    "festive mood"
+   ],
+   "e": [
+    "The streets are filled with a festive atmosphere.",
+    "街道洋溢着节日气氛。"
+   ]
+  },
+  "atmosphere": {
+   "c": [
+    "festive atmosphere",
+    "a relaxed atmosphere",
+    "create an atmosphere"
+   ],
+   "e": [
+    "The lanterns create a warm atmosphere.",
+    "灯笼营造出温馨的氛围。"
+   ]
+  },
+  "reunion": {
+   "c": [
+    "family reunion",
+    "reunion dinner",
+    "a reunion of"
+   ],
+   "e": [
+    "The reunion dinner is the highlight of the New Year.",
+    "年夜饭是过年的重头戏。"
+   ]
+  },
+  "feast": {
+   "c": [
+    "a feast of",
+    "hold a feast",
+    "feast on"
+   ],
+   "e": [
+    "The table was laden with a feast.",
+    "桌上摆满了丰盛的菜肴。"
+   ]
+  },
+  "banquet": {
+   "c": [
+    "hold a banquet",
+    "wedding banquet",
+    "banquet hall"
+   ],
+   "e": [
+    "A banquet was held to welcome the guests.",
+    "举行了宴会欢迎来宾。"
+   ]
+  },
+  "parade": {
+   "c": [
+    "hold a parade",
+    "parade through",
+    "on parade"
+   ],
+   "e": [
+    "A parade marched through the main street.",
+    "游行队伍穿过主街。"
+   ]
+  },
+  "firework": {
+   "c": [
+    "set off fireworks",
+    "a fireworks display",
+    "fireworks show"
+   ],
+   "e": [
+    "People set off fireworks to celebrate the New Year.",
+    "人们燃放烟花庆祝新年。"
+   ]
+  },
+  "lantern": {
+   "c": [
+    "the Lantern Festival",
+    "hang a lantern",
+    "a paper lantern"
+   ],
+   "e": [
+    "Children carry paper lanterns during the festival.",
+    "节日期间孩子们提着纸灯笼。"
+   ]
+  },
+  "decorate": {
+   "c": [
+    "decorate with",
+    "decorate a room",
+    "beautifully decorated"
+   ],
+   "e": [
+    "The house was decorated with red couplets.",
+    "房子用红对联装饰。"
+   ]
+  },
+  "decoration": {
+   "c": [
+    "festival decoration",
+    "indoor decoration",
+    "a decoration"
+   ],
+   "e": [
+    "Red decorations symbolize good luck.",
+    "红色装饰象征好运。"
+   ]
+  },
+  "gift": {
+   "c": [
+    "a gift for sb",
+    "exchange gifts",
+    "gift shop"
+   ],
+   "e": [
+    "People exchange gifts during the holidays.",
+    "节日期间人们互赠礼物。"
+   ]
+  },
+  "blessing": {
+   "c": [
+    "a blessing in disguise",
+    "give a blessing",
+    "a mixed blessing"
+   ],
+   "e": [
+    "The elders give their blessings to the young.",
+    "长辈给年轻人祝福。"
+   ]
+  },
+  "wish": {
+   "c": [
+    "wish sb well",
+    "make a wish",
+    "best wishes"
+   ],
+   "e": [
+    "She made a wish before blowing out the candles.",
+    "吹蜡烛前她许了个愿。"
+   ]
+  },
+  "commemorate": {
+   "c": [
+    "commemorate the anniversary",
+    "commemorate a hero"
+   ],
+   "e": [
+    "The day commemorates the birth of the poet.",
+    "这一天纪念这位诗人的诞辰。"
+   ]
+  },
+  "anniversary": {
+   "c": [
+    "the anniversary of",
+    "celebrate an anniversary",
+    "wedding anniversary"
+   ],
+   "e": [
+    "They celebrated their tenth wedding anniversary.",
+    "他们庆祝了结婚十周年。"
+   ]
+  },
+  "memorial": {
+   "c": [
+    "memorial hall",
+    "memorial service",
+    "a memorial to"
+   ],
+   "e": [
+    "A memorial was built in honor of the soldiers.",
+    "为纪念这些士兵建了一座纪念碑。"
+   ]
+  },
+  "gathering": {
+   "c": [
+    "family gathering",
+    "social gathering",
+    "a gathering of"
+   ],
+   "e": [
+    "The Spring Festival is a time for family gatherings.",
+    "春节是家庭团聚的时刻。"
+   ]
+  },
+  "costume": {
+   "c": [
+    "traditional costume",
+    "in costume",
+    "costume design"
+   ],
+   "e": [
+    "Dancers wore colorful traditional costumes.",
+    "舞者穿着色彩鲜艳的传统服装。"
+   ]
+  },
+  "performance": {
+   "c": [
+    "give a performance",
+    "live performance",
+    "performance art"
+   ],
+   "e": [
+    "The troupe gave a wonderful performance.",
+    "剧团献上了一场精彩的演出。"
+   ]
+  },
+  "dance": {
+   "c": [
+    "folk dance",
+    "dance to music",
+    "a dance performance"
+   ],
+   "e": [
+    "The dragon dance is popular during the festival.",
+    "舞龙在节日期间很受欢迎。"
+   ]
+  },
+  "music": {
+   "c": [
+    "classical music",
+    "live music",
+    "set sth to music"
+   ],
+   "e": [
+    "Folk music reflects the life of ordinary people.",
+    "民间音乐反映普通人的生活。"
+   ]
+  },
+  "melody": {
+   "c": [
+    "a beautiful melody",
+    "the melody of",
+    "play a melody"
+   ],
+   "e": [
+    "The melody of the erhu is deeply moving.",
+    "二胡的旋律十分动人。"
+   ]
+  },
+  "instrument": {
+   "c": [
+    "musical instrument",
+    "play an instrument",
+    "traditional instrument"
+   ],
+   "e": [
+    "The guzheng is a traditional Chinese instrument.",
+    "古筝是中国传统乐器。"
+   ]
+  },
+  "drama": {
+   "c": [
+    "Chinese drama",
+    "TV drama",
+    "drama series"
+   ],
+   "e": [
+    "Peking opera is a unique form of drama.",
+    "京剧是一种独特的戏剧形式。"
+   ]
+  },
+  "opera": {
+   "c": [
+    "Peking opera",
+    "opera house",
+    "soap opera"
+   ],
+   "e": [
+    "Peking opera combines singing, dancing and acrobatics.",
+    "京剧融合了唱、念、做、打。"
+   ]
+  },
+  "folk": {
+   "c": [
+    "folk art",
+    "folk music",
+    "folk culture"
+   ],
+   "e": [
+    "Folk art has been passed down for generations.",
+    "民间艺术代代相传。"
+   ]
+  },
+  "hospitality": {
+   "c": [
+    "Chinese hospitality",
+    "show hospitality",
+    "warm hospitality"
+   ],
+   "e": [
+    "The host showed great hospitality to the guests.",
+    "主人对客人非常热情。"
+   ]
+  },
+  "greet": {
+   "c": [
+    "greet sb with",
+    "greet warmly",
+    "greet each other"
+   ],
+   "e": [
+    "People greet each other with good wishes.",
+    "人们互致美好祝愿。"
+   ]
+  },
+  "greeting": {
+   "c": [
+    "send greetings",
+    "a greeting card",
+    "exchange greetings"
+   ],
+   "e": [
+    "They exchanged greetings at the door.",
+    "他们在门口互致问候。"
+   ]
+  },
+  "salute": {
+   "c": [
+    "salute to",
+    "give a salute"
+   ],
+   "e": [
+    "The audience saluted the performers with applause.",
+    "观众用掌声向表演者致意。"
+   ]
+  },
+  "toast": {
+   "c": [
+    "propose a toast",
+    "raise a toast",
+    "toast to"
+   ],
+   "e": [
+    "Let me propose a toast to your success.",
+    "让我为你的成功干杯。"
+   ]
+  },
+  "souvenir": {
+   "c": [
+    "a souvenir of",
+    "souvenir shop",
+    "buy souvenirs"
+   ],
+   "e": [
+    "Tourists bought souvenirs to remember the trip.",
+    "游客买纪念品留念。"
+   ]
+  },
+  "handicraft": {
+   "c": [
+    "traditional handicraft",
+    "handicraft industry"
+   ],
+   "e": [
+    "The village is famous for its handicrafts.",
+    "这个村子以手工艺品闻名。"
+   ]
+  },
+  "embroidery": {
+   "c": [
+    "silk embroidery",
+    "embroidery work"
+   ],
+   "e": [
+    "Suzhou embroidery is famous for its fine work.",
+    "苏绣以精细著称。"
+   ]
+  },
+  "pottery": {
+   "c": [
+    "make pottery",
+    "pottery making",
+    "clay pottery"
+   ],
+   "e": [
+    "The area has a long history of pottery making.",
+    "这个地区制陶历史悠久。"
+   ]
+  },
+  "cuisine": {
+   "c": [
+    "Chinese cuisine",
+    "local cuisine",
+    "national cuisine"
+   ],
+   "e": [
+    "Sichuan cuisine is known for its spicy flavor.",
+    "川菜以麻辣著称。"
+   ]
+  },
+  "flavor": {
+   "c": [
+    "a flavor of",
+    "local flavor",
+    "add flavor"
+   ],
+   "e": [
+    "The dish has a unique flavor.",
+    "这道菜风味独特。"
+   ]
+  },
+  "recipe": {
+   "c": [
+    "a recipe for",
+    "traditional recipe",
+    "follow a recipe"
+   ],
+   "e": [
+    "The recipe has been passed down in the family.",
+    "这个食谱在家传了几代。"
+   ]
+  },
+  "delicacy": {
+   "c": [
+    "local delicacy",
+    "a delicacy in",
+    "rare delicacy"
+   ],
+   "e": [
+    "Dumplings are a traditional delicacy in northern China.",
+    "饺子是中国北方的传统美食。"
+   ]
+  },
+  "seasonal": {
+   "c": [
+    "seasonal change",
+    "seasonal food",
+    "seasonal festival"
+   ],
+   "e": [
+    "Seasonal festivals mark the changing of the year.",
+    "时令节日标记着一年的更替。"
+   ]
+  },
+  "lunar": {
+   "c": [
+    "lunar calendar",
+    "lunar new year",
+    "lunar month"
+   ],
+   "e": [
+    "The Spring Festival follows the lunar calendar.",
+    "春节按农历计算。"
+   ]
+  },
+  "solar": {
+   "c": [
+    "solar energy",
+    "solar calendar",
+    "solar power"
+   ],
+   "e": [
+    "Solar energy is clean and renewable.",
+    "太阳能清洁且可再生。"
+   ]
+  },
+  "calendar": {
+   "c": [
+    "lunar calendar",
+    "calendar year",
+    "mark on the calendar"
+   ],
+   "e": [
+    "The festival is marked on the lunar calendar.",
+    "这个节日按农历计算。"
+   ]
+  },
+  "economy": {
+   "c": [
+    "the national economy",
+    "market economy",
+    "the local economy"
+   ],
+   "e": [
+    "The local economy depends on tourism.",
+    "当地经济依赖旅游业。"
+   ]
+  },
+  "economic": {
+   "c": [
+    "economic growth",
+    "economic development",
+    "economic reform"
+   ],
+   "e": [
+    "The country has achieved rapid economic growth.",
+    "该国实现了快速的经济增长。"
+   ]
+  },
+  "development": {
+   "c": [
+    "economic development",
+    "sustainable development",
+    "social development"
+   ],
+   "e": [
+    "Sustainable development is a global goal.",
+    "可持续发展是一个全球目标。"
+   ]
+  },
+  "develop": {
+   "c": [
+    "develop rapidly",
+    "develop a habit",
+    "develop into"
+   ],
+   "e": [
+    "The city has developed into a major port.",
+    "这座城市已发展成主要港口。"
+   ]
+  },
+  "growth": {
+   "c": [
+    "economic growth",
+    "personal growth",
+    "population growth",
+    "rapid growth",
+    "growth in"
+   ],
+   "e": [
+    "The country has achieved rapid economic growth.",
+    "该国实现了快速的经济增长。"
+   ]
+  },
+  "prosper": {
+   "c": [
+    "prosper and thrive",
+    "prosper in"
+   ],
+   "e": [
+    "The town prospered thanks to the trade route.",
+    "这个镇因贸易路线而繁荣。"
+   ]
+  },
+  "prosperity": {
+   "c": [
+    "economic prosperity",
+    "common prosperity",
+    "bring prosperity"
+   ],
+   "e": [
+    "The reform brought prosperity to the region.",
+    "改革给该地区带来了繁荣。"
+   ]
+  },
+  "industry": {
+   "c": [
+    "heavy industry",
+    "the tourism industry",
+    "industrial development"
+   ],
+   "e": [
+    "The tourism industry has created many jobs.",
+    "旅游业创造了许多就业机会。"
+   ]
+  },
+  "industrial": {
+   "c": [
+    "industrial development",
+    "the industrial revolution",
+    "industrial area"
+   ],
+   "e": [
+    "The industrial revolution changed society.",
+    "工业革命改变了社会。"
+   ]
+  },
+  "agriculture": {
+   "c": [
+    "modern agriculture",
+    "the agriculture sector"
+   ],
+   "e": [
+    "Agriculture remains the backbone of the economy.",
+    "农业仍是经济的支柱。"
+   ]
+  },
+  "agricultural": {
+   "c": [
+    "agricultural products",
+    "agricultural land",
+    "agricultural reform"
+   ],
+   "e": [
+    "The region is rich in agricultural products.",
+    "该地区农产品丰富。"
+   ]
+  },
+  "manufacture": {
+   "c": [
+    "manufacture goods",
+    "the manufacture of",
+    "manufacturing industry"
+   ],
+   "e": [
+    "The factory manufactures electronic devices.",
+    "这家工厂生产电子设备。"
+   ]
+  },
+  "commerce": {
+   "c": [
+    "commerce and trade",
+    "electronic commerce",
+    "chamber of commerce"
+   ],
+   "e": [
+    "Electronic commerce has grown rapidly.",
+    "电子商务发展迅速。"
+   ]
+  },
+  "commercial": {
+   "c": [
+    "commercial center",
+    "commercial value",
+    "commercial use"
+   ],
+   "e": [
+    "The city is a major commercial center.",
+    "这座城市是主要的商业中心。"
+   ]
+  },
+  "trade": {
+   "c": [
+    "international trade",
+    "trade with",
+    "free trade"
+   ],
+   "e": [
+    "International trade benefits both sides.",
+    "国际贸易使双方受益。"
+   ]
+  },
+  "market": {
+   "c": [
+    "the global market",
+    "market economy",
+    "enter the market"
+   ],
+   "e": [
+    "Chinese tea is popular in the global market.",
+    "中国茶在全球市场很受欢迎。"
+   ]
+  },
+  "investment": {
+   "c": [
+    "foreign investment",
+    "make an investment",
+    "investment in"
+   ],
+   "e": [
+    "Foreign investment has boosted the local economy.",
+    "外资促进了当地经济。"
+   ]
+  },
+  "invest": {
+   "c": [
+    "invest in",
+    "invest heavily",
+    "invest time in"
+   ],
+   "e": [
+    "The government invests heavily in education.",
+    "政府在教育上投入巨大。"
+   ]
+  },
+  "consume": {
+   "c": [
+    "consume energy",
+    "consume resources",
+    "consume time"
+   ],
+   "e": [
+    "Cities consume far more energy than rural areas.",
+    "城市消耗的能源远多于农村。"
+   ]
+  },
+  "consumption": {
+   "c": [
+    "energy consumption",
+    "consumption level",
+    "household consumption"
+   ],
+   "e": [
+    "Energy consumption has risen sharply.",
+    "能源消耗急剧上升。"
+   ]
+  },
+  "consumer": {
+   "c": [
+    "consumer goods",
+    "consumer demand",
+    "consumer rights"
+   ],
+   "e": [
+    "Consumer demand drives the market.",
+    "消费者需求驱动市场。"
+   ]
+  },
+  "revenue": {
+   "c": [
+    "tax revenue",
+    "annual revenue",
+    "a source of revenue"
+   ],
+   "e": [
+    "Tourism is a major source of revenue.",
+    "旅游业是主要的收入来源。"
+   ]
+  },
+  "profit": {
+   "c": [
+    "make a profit",
+    "profit from",
+    "profit margin"
+   ],
+   "e": [
+    "The company made a large profit last year.",
+    "公司去年获利丰厚。"
+   ]
+  },
+  "income": {
+   "c": [
+    "a steady income",
+    "income level",
+    "a source of income"
+   ],
+   "e": [
+    "Average income has risen steadily.",
+    "平均收入稳步提高。"
+   ]
+  },
+  "wealth": {
+   "c": [
+    "national wealth",
+    "a wealth of",
+    "create wealth"
+   ],
+   "e": [
+    "The region is known for its natural wealth.",
+    "该地区以自然资源丰富著称。"
+   ]
+  },
+  "capital": {
+   "c": [
+    "capital city",
+    "human capital",
+    "capital investment"
+   ],
+   "e": [
+    "Beijing is the capital of China.",
+    "北京是中国的首都。"
+   ]
+  },
+  "finance": {
+   "c": [
+    "public finance",
+    "finance the project",
+    "the Ministry of Finance"
+   ],
+   "e": [
+    "The project was financed by the government.",
+    "该项目由政府出资。"
+   ]
+  },
+  "financial": {
+   "c": [
+    "financial support",
+    "financial crisis",
+    "financial center"
+   ],
+   "e": [
+    "The city is a major financial center.",
+    "这座城市是主要的金融中心。"
+   ]
+  },
+  "budget": {
+   "c": [
+    "on a tight budget",
+    "annual budget",
+    "budget for"
+   ],
+   "e": [
+    "The government increased the education budget.",
+    "政府增加了教育预算。"
+   ]
+  },
+  "tax": {
+   "c": [
+    "income tax",
+    "tax revenue",
+    "impose a tax"
+   ],
+   "e": [
+    "The new tax policy affects small businesses.",
+    "新税收政策影响小企业。"
+   ]
+  },
+  "employment": {
+   "c": [
+    "full employment",
+    "employment opportunity",
+    "employment rate"
+   ],
+   "e": [
+    "Tourism provides employment for local people.",
+    "旅游业为当地人提供就业。"
+   ]
+  },
+  "unemployment": {
+   "c": [
+    "the unemployment rate",
+    "youth unemployment"
+   ],
+   "e": [
+    "The unemployment rate fell last year.",
+    "去年失业率下降。"
+   ]
+  },
+  "labor": {
+   "c": [
+    "labor force",
+    "manual labor",
+    "labor market"
+   ],
+   "e": [
+    "The labor force is shifting to services.",
+    "劳动力正转向服务业。"
+   ]
+  },
+  "productivity": {
+   "c": [
+    "increase productivity",
+    "labor productivity"
+   ],
+   "e": [
+    "New technology raised productivity.",
+    "新技术提高了生产率。"
+   ]
+  },
+  "efficiency": {
+   "c": [
+    "improve efficiency",
+    "energy efficiency",
+    "work efficiency"
+   ],
+   "e": [
+    "Energy efficiency has become a priority.",
+    "能源效率已成为优先事项。"
+   ]
+  },
+  "innovation": {
+   "c": [
+    "technological innovation",
+    "encourage innovation",
+    "innovation-driven"
+   ],
+   "e": [
+    "Innovation drives economic growth.",
+    "创新驱动经济增长。"
+   ]
+  },
+  "enterprise": {
+   "c": [
+    "private enterprise",
+    "state-owned enterprise"
+   ],
+   "e": [
+    "Private enterprises create most jobs.",
+    "私营企业创造了大部分就业。"
+   ]
+  },
+  "entrepreneur": {
+   "c": [
+    "a young entrepreneur",
+    "social entrepreneur"
+   ],
+   "e": [
+    "The entrepreneur started with a small shop.",
+    "这位企业家从小店起家。"
+   ]
+  },
+  "competition": {
+   "c": [
+    "fierce competition",
+    "in competition with",
+    "fair competition"
+   ],
+   "e": [
+    "Competition in the market is intense.",
+    "市场竞争激烈。"
+   ]
+  },
+  "cooperation": {
+   "c": [
+    "international cooperation",
+    "in cooperation with",
+    "close cooperation"
+   ],
+   "e": [
+    "International cooperation is essential.",
+    "国际合作至关重要。"
+   ]
+  },
+  "expand": {
+   "c": [
+    "expand into",
+    "expand rapidly",
+    "expand the market"
+   ],
+   "e": [
+    "The company plans to expand overseas.",
+    "公司计划向海外扩张。"
+   ]
+  },
+  "expansion": {
+   "c": [
+    "economic expansion",
+    "rapid expansion",
+    "the expansion of"
+   ],
+   "e": [
+    "The rapid expansion of cities brings problems.",
+    "城市的快速扩张带来问题。"
+   ]
+  },
+  "reform": {
+   "c": [
+    "economic reform",
+    "reform and opening-up",
+    "carry out reform"
+   ],
+   "e": [
+    "Reform and opening-up changed China.",
+    "改革开放改变了中国。"
+   ]
+  },
+  "transform": {
+   "c": [
+    "transform into",
+    "be transformed by",
+    "transform society"
+   ],
+   "e": [
+    "The internet has transformed daily life.",
+    "互联网改变了日常生活。"
+   ]
+  },
+  "transition": {
+   "c": [
+    "transition to",
+    "in transition",
+    "a smooth transition"
+   ],
+   "e": [
+    "The country is in transition to a modern economy.",
+    "该国正转向现代经济。"
+   ]
+  },
+  "sustainable": {
+   "c": [
+    "sustainable development",
+    "sustainable growth",
+    "sustainable energy"
+   ],
+   "e": [
+    "Sustainable development balances economy and environment.",
+    "可持续发展平衡经济与环境。"
+   ]
+  },
+  "boom": {
+   "c": [
+    "economic boom",
+    "a boom in",
+    "tourism boom"
+   ],
+   "e": [
+    "The city experienced a tourism boom.",
+    "这座城市经历了旅游热潮。"
+   ]
+  },
+  "technology": {
+   "c": [
+    "modern technology",
+    "information technology",
+    "technology advances"
+   ],
+   "e": [
+    "Technology has changed the way we live.",
+    "科技改变了我们的生活方式。"
+   ]
+  },
+  "technological": {
+   "c": [
+    "technological innovation",
+    "technological progress"
+   ],
+   "e": [
+    "Technological progress has accelerated.",
+    "技术进步加快了。"
+   ]
+  },
+  "innovate": {
+   "c": [
+    "innovate constantly",
+    "innovate in"
+   ],
+   "e": [
+    "Companies must innovate to survive.",
+    "企业必须创新才能生存。"
+   ]
+  },
+  "digital": {
+   "c": [
+    "digital economy",
+    "digital technology",
+    "the digital age"
+   ],
+   "e": [
+    "The digital economy is growing fast.",
+    "数字经济快速发展。"
+   ]
+  },
+  "internet": {
+   "c": [
+    "the internet",
+    "internet access",
+    "internet users"
+   ],
+   "e": [
+    "The internet connects people worldwide.",
+    "互联网连接着全世界的人。"
+   ]
+  },
+  "network": {
+   "c": [
+    "social network",
+    "network coverage",
+    "a network of"
+   ],
+   "e": [
+    "The high-speed rail network is expanding.",
+    "高铁网络正在扩展。"
+   ]
+  },
+  "artificial": {
+   "c": [
+    "artificial intelligence",
+    "artificial light",
+    "artificial lake"
+   ],
+   "e": [
+    "Artificial intelligence is reshaping industries.",
+    "人工智能正在重塑各行业。"
+   ]
+  },
+  "intelligence": {
+   "c": [
+    "artificial intelligence",
+    "human intelligence"
+   ],
+   "e": [
+    "Artificial intelligence brings both chances and risks.",
+    "人工智能带来机遇与风险。"
+   ]
+  },
+  "automation": {
+   "c": [
+    "industrial automation",
+    "automation technology"
+   ],
+   "e": [
+    "Automation has replaced many manual jobs.",
+    "自动化取代了许多体力工作。"
+   ]
+  },
+  "robot": {
+   "c": [
+    "industrial robot",
+    "robot technology"
+   ],
+   "e": [
+    "Robots are widely used in factories.",
+    "机器人在工厂广泛使用。"
+   ]
+  },
+  "device": {
+   "c": [
+    "electronic device",
+    "mobile device",
+    "a smart device"
+   ],
+   "e": [
+    "Mobile devices have become indispensable.",
+    "移动设备已不可或缺。"
+   ]
+  },
+  "software": {
+   "c": [
+    "software development",
+    "application software"
+   ],
+   "e": [
+    "The company develops educational software.",
+    "该公司开发教育软件。"
+   ]
+  },
+  "application": {
+   "c": [
+    "mobile application",
+    "the application of",
+    "apply for"
+   ],
+   "e": [
+    "The application of technology improves efficiency.",
+    "技术应用提高了效率。"
+   ]
+  },
+  "platform": {
+   "c": [
+    "online platform",
+    "platform economy",
+    "a platform for"
+   ],
+   "e": [
+    "Online platforms connect buyers and sellers.",
+    "在线平台连接买卖双方。"
+   ]
+  },
+  "data": {
+   "c": [
+    "big data",
+    "data analysis",
+    "collect data"
+   ],
+   "e": [
+    "Big data helps cities run better.",
+    "大数据帮助城市更好地运转。"
+   ]
+  },
+  "information": {
+   "c": [
+    "information technology",
+    "a piece of information",
+    "the information age"
+   ],
+   "e": [
+    "The information age has changed education.",
+    "信息时代改变了教育。"
+   ]
+  },
+  "communication": {
+   "c": [
+    "communication skills",
+    "mass communication",
+    "in communication with"
+   ],
+   "e": [
+    "Good communication builds trust.",
+    "良好的沟通建立信任。"
+   ]
+  },
+  "media": {
+   "c": [
+    "social media",
+    "mass media",
+    "media coverage"
+   ],
+   "e": [
+    "Social media spreads news quickly.",
+    "社交媒体传播新闻很快。"
+   ]
+  },
+  "virtual": {
+   "c": [
+    "virtual reality",
+    "virtual world",
+    "a virtual meeting"
+   ],
+   "e": [
+    "Virtual classes became common during the pandemic.",
+    "疫情期间网课变得普遍。"
+   ]
+  },
+  "online": {
+   "c": [
+    "online shopping",
+    "online course",
+    "go online"
+   ],
+   "e": [
+    "Online shopping has changed consumption habits.",
+    "网购改变了消费习惯。"
+   ]
+  },
+  "remote": {
+   "c": [
+    "remote areas",
+    "remote control",
+    "remote work"
+   ],
+   "e": [
+    "Technology brings education to remote areas.",
+    "科技把教育带到偏远地区。"
+   ]
+  },
+  "efficient": {
+   "c": [
+    "energy-efficient",
+    "highly efficient",
+    "an efficient way"
+   ],
+   "e": [
+    "Public transport is more efficient than cars.",
+    "公共交通比私家车更高效。"
+   ]
+  },
+  "convenient": {
+   "c": [
+    "convenient for",
+    "a convenient way",
+    "convenient location"
+   ],
+   "e": [
+    "Mobile payment is convenient for everyone.",
+    "移动支付对每个人都方便。"
+   ]
+  },
+  "education": {
+   "c": [
+    "higher education",
+    "compulsory education",
+    "the education system"
+   ],
+   "e": [
+    "Education is the foundation of development.",
+    "教育是发展的基础。"
+   ]
+  },
+  "educational": {
+   "c": [
+    "educational resources",
+    "educational reform",
+    "educational level"
+   ],
+   "e": [
+    "Educational resources are unevenly distributed.",
+    "教育资源分布不均。"
+   ]
+  },
+  "school": {
+   "c": [
+    "primary school",
+    "high school",
+    "attend school"
+   ],
+   "e": [
+    "Children start school at the age of six.",
+    "孩子六岁开始上学。"
+   ]
+  },
+  "university": {
+   "c": [
+    "a famous university",
+    "university education",
+    "enter university"
+   ],
+   "e": [
+    "She was admitted to a top university.",
+    "她考入了一所顶尖大学。"
+   ]
+  },
+  "college": {
+   "c": [
+    "college education",
+    "college student",
+    "go to college"
+   ],
+   "e": [
+    "More students go to college than before.",
+    "上大学的学生比以前多。"
+   ]
+  },
+  "student": {
+   "c": [
+    "college student",
+    "a student of",
+    "student life"
+   ],
+   "e": [
+    "Students today face fierce competition.",
+    "如今的学生面临激烈竞争。"
+   ]
+  },
+  "teacher": {
+   "c": [
+    "a qualified teacher",
+    "teacher training",
+    "head teacher"
+   ],
+   "e": [
+    "Teachers shape the future of a nation.",
+    "教师塑造国家的未来。"
+   ]
+  },
+  "curriculum": {
+   "c": [
+    "school curriculum",
+    "curriculum reform",
+    "on the curriculum"
+   ],
+   "e": [
+    "The curriculum now includes coding.",
+    "课程现在包含编程。"
+   ]
+  },
+  "lecture": {
+   "c": [
+    "give a lecture",
+    "attend a lecture",
+    "a lecture on"
+   ],
+   "e": [
+    "He gave a lecture on Chinese history.",
+    "他做了一场中国历史讲座。"
+   ]
+  },
+  "course": {
+   "c": [
+    "a course in",
+    "take a course",
+    "online course"
+   ],
+   "e": [
+    "She took an online course in design.",
+    "她上了一门在线设计课。"
+   ]
+  },
+  "knowledge": {
+   "c": [
+    "acquire knowledge",
+    "a wealth of knowledge",
+    "to my knowledge"
+   ],
+   "e": [
+    "Reading broadens our knowledge.",
+    "阅读拓宽我们的知识。"
+   ]
+  },
+  "literacy": {
+   "c": [
+    "literacy rate",
+    "digital literacy",
+    "adult literacy"
+   ],
+   "e": [
+    "The literacy rate has risen steadily.",
+    "识字率稳步上升。"
+   ]
+  },
+  "skill": {
+   "c": [
+    "practical skills",
+    "communication skills",
+    "master a skill"
+   ],
+   "e": [
+    "Practical skills matter as much as theory.",
+    "实践技能与理论同样重要。"
+   ]
+  },
+  "ability": {
+   "c": [
+    "the ability to",
+    "have the ability",
+    "ability and effort"
+   ],
+   "e": [
+    "The ability to learn matters most.",
+    "学习能力最重要。"
+   ]
+  },
+  "talent": {
+   "c": [
+    "a talent for",
+    "talent training",
+    "natural talent"
+   ],
+   "e": [
+    "The country invests in talent training.",
+    "国家投入人才培养。"
+   ]
+  },
+  "potential": {
+   "c": [
+    "great potential",
+    "reach one's potential",
+    "potential customers"
+   ],
+   "e": [
+    "The region has great potential for tourism.",
+    "该地区旅游潜力巨大。"
+   ]
+  },
+  "cultivate": {
+   "c": [
+    "cultivate a habit",
+    "cultivate talent",
+    "cultivate interest"
+   ],
+   "e": [
+    "Schools should cultivate creativity.",
+    "学校应培养创造力。"
+   ]
+  },
+  "foster": {
+   "c": [
+    "foster creativity",
+    "foster cooperation",
+    "foster a sense of"
+   ],
+   "e": [
+    "Sports help foster team spirit.",
+    "体育有助于培养团队精神。"
+   ]
+  },
+  "inspire": {
+   "c": [
+    "inspire sb to do",
+    "inspire confidence",
+    "be inspired by"
+   ],
+   "e": [
+    "Her story inspired many young people.",
+    "她的故事激励了许多年轻人。"
+   ]
+  },
+  "motivate": {
+   "c": [
+    "motivate students",
+    "motivate sb to do"
+   ],
+   "e": [
+    "Good teachers know how to motivate students.",
+    "好老师懂得如何激励学生。"
+   ]
+  },
+  "encourage": {
+   "c": [
+    "encourage sb to do",
+    "encourage innovation",
+    "be encouraged by"
+   ],
+   "e": [
+    "The policy encourages people to start businesses.",
+    "该政策鼓励人们创业。"
+   ]
+  },
+  "research": {
+   "c": [
+    "scientific research",
+    "carry out research",
+    "research findings"
+   ],
+   "e": [
+    "Scientific research drives progress.",
+    "科学研究推动进步。"
+   ]
+  },
+  "experiment": {
+   "c": [
+    "carry out an experiment",
+    "do an experiment",
+    "experiment with"
+   ],
+   "e": [
+    "The experiment proved the theory.",
+    "实验证实了这一理论。"
+   ]
+  },
+  "discover": {
+   "c": [
+    "discover a new species",
+    "discover that",
+    "discover the truth"
+   ],
+   "e": [
+    "Scientists discovered a new species.",
+    "科学家发现了一个新物种。"
+   ]
+  },
+  "invention": {
+   "c": [
+    "the invention of",
+    "a great invention",
+    "patent an invention"
+   ],
+   "e": [
+    "The invention of printing changed history.",
+    "印刷术的发明改变了历史。"
+   ]
+  },
+  "patent": {
+   "c": [
+    "apply for a patent",
+    "patent technology",
+    "hold a patent"
+   ],
+   "e": [
+    "The company holds several patents.",
+    "该公司持有几项专利。"
+   ]
+  },
+  "environment": {
+   "c": [
+    "protect the environment",
+    "natural environment",
+    "living environment"
+   ],
+   "e": [
+    "We must protect the environment for future generations.",
+    "我们必须为后代保护环境。"
+   ]
+  },
+  "environmental": {
+   "c": [
+    "environmental protection",
+    "environmental pollution",
+    "environmental awareness"
+   ],
+   "e": [
+    "Environmental awareness has grown in recent years.",
+    "近年来环保意识增强。"
+   ]
+  },
+  "ecology": {
+   "c": [
+    "the ecology of",
+    "ecological balance"
+   ],
+   "e": [
+    "The ecology of the lake has been damaged.",
+    "湖泊的生态遭到破坏。"
+   ]
+  },
+  "ecological": {
+   "c": [
+    "ecological balance",
+    "ecological environment",
+    "ecological system"
+   ],
+   "e": [
+    "The area maintains a fragile ecological balance.",
+    "该地区维持着脆弱的生态平衡。"
+   ]
+  },
+  "ecosystem": {
+   "c": [
+    "a fragile ecosystem",
+    "marine ecosystem"
+   ],
+   "e": [
+    "Wetlands are a vital ecosystem.",
+    "湿地是重要的生态系统。"
+   ]
+  },
+  "nature": {
+   "c": [
+    "in nature",
+    "human nature",
+    "the beauty of nature"
+   ],
+   "e": [
+    "We should live in harmony with nature.",
+    "我们应与自然和谐相处。"
+   ]
+  },
+  "natural": {
+   "c": [
+    "natural resources",
+    "natural environment",
+    "natural disaster"
+   ],
+   "e": [
+    "Natural resources are limited.",
+    "自然资源是有限的。"
+   ]
+  },
+  "resource": {
+   "c": [
+    "natural resources",
+    "a shortage of resources",
+    "resource allocation"
+   ],
+   "e": [
+    "Water resources are under pressure.",
+    "水资源面临压力。"
+   ]
+  },
+  "energy": {
+   "c": [
+    "renewable energy",
+    "save energy",
+    "energy consumption"
+   ],
+   "e": [
+    "Renewable energy is the future.",
+    "可再生能源是未来。"
+   ]
+  },
+  "renewable": {
+   "c": [
+    "renewable energy",
+    "renewable resources"
+   ],
+   "e": [
+    "Solar power is a renewable source.",
+    "太阳能是可再生资源。"
+   ]
+  },
+  "wind": {
+   "c": [
+    "wind power",
+    "wind energy",
+    "a strong wind"
+   ],
+   "e": [
+    "Wind power is growing fast in the north.",
+    "风电在北方发展很快。"
+   ]
+  },
+  "coal": {
+   "c": [
+    "coal mine",
+    "coal-fired power",
+    "burn coal"
+   ],
+   "e": [
+    "Coal still supplies much of the electricity.",
+    "煤炭仍提供大部分电力。"
+   ]
+  },
+  "fossil": {
+   "c": [
+    "fossil fuel",
+    "fossil record"
+   ],
+   "e": [
+    "Fossil fuels cause carbon emissions.",
+    "化石燃料造成碳排放。"
+   ]
+  },
+  "pollution": {
+   "c": [
+    "air pollution",
+    "environmental pollution",
+    "reduce pollution"
+   ],
+   "e": [
+    "Air pollution has improved in recent years.",
+    "近年来空气污染有所改善。"
+   ]
+  },
+  "pollute": {
+   "c": [
+    "pollute the air",
+    "pollute the river",
+    "heavily polluted"
+   ],
+   "e": [
+    "Factories polluted the river for decades.",
+    "工厂污染这条河数十年。"
+   ]
+  },
+  "emission": {
+   "c": [
+    "carbon emission",
+    "reduce emissions",
+    "emission standards"
+   ],
+   "e": [
+    "The country pledged to cut carbon emissions.",
+    "该国承诺削减碳排放。"
+   ]
+  },
+  "waste": {
+   "c": [
+    "waste water",
+    "a waste of",
+    "industrial waste"
+   ],
+   "e": [
+    "Recycling reduces waste.",
+    "回收减少废弃物。"
+   ]
+  },
+  "garbage": {
+   "c": [
+    "garbage collection",
+    "kitchen garbage",
+    "sort garbage"
+   ],
+   "e": [
+    "Residents are required to sort garbage.",
+    "居民被要求垃圾分类。"
+   ]
+  },
+  "recycle": {
+   "c": [
+    "recycle paper",
+    "recycle waste",
+    "be recycled"
+   ],
+   "e": [
+    "Plastic bottles can be recycled.",
+    "塑料瓶可以回收。"
+   ]
+  },
+  "reuse": {
+   "c": [
+    "reuse water",
+    "reuse materials"
+   ],
+   "e": [
+    "The city encourages people to reuse bags.",
+    "城市鼓励人们重复使用袋子。"
+   ]
+  },
+  "reduce": {
+   "c": [
+    "reduce pollution",
+    "reduce costs",
+    "reduce by"
+   ],
+   "e": [
+    "We should reduce the use of plastic.",
+    "我们应减少塑料使用。"
+   ]
+  },
+  "conserve": {
+   "c": [
+    "conserve water",
+    "conserve energy",
+    "conserve resources"
+   ],
+   "e": [
+    "Everyone should conserve water.",
+    "人人都应节约用水。"
+   ]
+  },
+  "conservation": {
+   "c": [
+    "energy conservation",
+    "wildlife conservation",
+    "conservation area"
+   ],
+   "e": [
+    "Wildlife conservation needs public support.",
+    "野生动物保护需要公众支持。"
+   ]
+  },
+  "protect": {
+   "c": [
+    "protect the environment",
+    "protect from",
+    "protect wildlife"
+   ],
+   "e": [
+    "Laws are needed to protect endangered species.",
+    "需要法律保护濒危物种。"
+   ]
+  },
+  "protection": {
+   "c": [
+    "environmental protection",
+    "social protection",
+    "under protection"
+   ],
+   "e": [
+    "Environmental protection is a shared duty.",
+    "环保是共同的责任。"
+   ]
+  },
+  "climate": {
+   "c": [
+    "climate change",
+    "a mild climate",
+    "climate conditions"
+   ],
+   "e": [
+    "Climate change affects agriculture.",
+    "气候变化影响农业。"
+   ]
+  },
+  "temperature": {
+   "c": [
+    "high temperature",
+    "global temperature",
+    "a rise in temperature"
+   ],
+   "e": [
+    "Global temperatures are rising.",
+    "全球气温在上升。"
+   ]
+  },
+  "global": {
+   "c": [
+    "global warming",
+    "global economy",
+    "global market"
+   ],
+   "e": [
+    "Global warming is a serious issue.",
+    "全球变暖是严峻问题。"
+   ]
+  },
+  "warming": {
+   "c": [
+    "global warming",
+    "a warming climate"
+   ],
+   "e": [
+    "Global warming threatens coastal cities.",
+    "全球变暖威胁沿海城市。"
+   ]
+  },
+  "greenhouse": {
+   "c": [
+    "the greenhouse effect",
+    "greenhouse gas"
+   ],
+   "e": [
+    "Greenhouse gases trap heat.",
+    "温室气体截留热量。"
+   ]
+  },
+  "carbon": {
+   "c": [
+    "carbon emission",
+    "carbon footprint",
+    "low-carbon"
+   ],
+   "e": [
+    "The city promotes low-carbon transport.",
+    "城市推广低碳交通。"
+   ]
+  },
+  "oxygen": {
+   "c": [
+    "oxygen supply",
+    "a lack of oxygen"
+   ],
+   "e": [
+    "Forests release oxygen.",
+    "森林释放氧气。"
+   ]
+  },
+  "forest": {
+   "c": [
+    "rainforest",
+    "a dense forest",
+    "forest fire"
+   ],
+   "e": [
+    "Forests cover a third of the land.",
+    "森林覆盖三分之一的陆地。"
+   ]
+  },
+  "desert": {
+   "c": [
+    "desert area",
+    "desertification",
+    "the Sahara Desert"
+   ],
+   "e": [
+    "Desertification is worsening in the north.",
+    "北方荒漠化加剧。"
+   ]
+  },
+  "ocean": {
+   "c": [
+    "the ocean",
+    "ocean pollution",
+    "marine life"
+   ],
+   "e": [
+    "Plastic waste threatens the ocean.",
+    "塑料垃圾威胁海洋。"
+   ]
+  },
+  "wildlife": {
+   "c": [
+    "wildlife protection",
+    "wild animals",
+    "wildlife habitat"
+   ],
+   "e": [
+    "Wildlife needs protected habitats.",
+    "野生动物需要受保护的栖息地。"
+   ]
+  },
+  "species": {
+   "c": [
+    "endangered species",
+    "a species of",
+    "rare species"
+   ],
+   "e": [
+    "Many species are at risk of extinction.",
+    "许多物种面临灭绝风险。"
+   ]
+  },
+  "endangered": {
+   "c": [
+    "endangered species",
+    "endangered animals"
+   ],
+   "e": [
+    "The panda was once an endangered species.",
+    "熊猫曾是濒危物种。"
+   ]
+  },
+  "extinction": {
+   "c": [
+    "at risk of extinction",
+    "face extinction"
+   ],
+   "e": [
+    "Many traditional crafts face extinction.",
+    "许多传统工艺面临失传。"
+   ]
+  },
+  "habitat": {
+   "c": [
+    "natural habitat",
+    "habitat loss",
+    "wildlife habitat"
+   ],
+   "e": [
+    "Habitat loss threatens birds.",
+    "栖息地丧失威胁鸟类。"
+   ]
+  },
+  "biodiversity": {
+   "c": [
+    "biodiversity loss",
+    "rich biodiversity"
+   ],
+   "e": [
+    "The region has rich biodiversity.",
+    "该地区生物多样性丰富。"
+   ]
+  },
+  "organic": {
+   "c": [
+    "organic food",
+    "organic farming",
+    "organic matter"
+   ],
+   "e": [
+    "Organic farming avoids chemical fertilizer.",
+    "有机农业避免化肥。"
+   ]
+  },
+  "pure": {
+   "c": [
+    "pure water",
+    "pure air",
+    "pure gold"
+   ],
+   "e": [
+    "The mountain air is fresh and pure.",
+    "山间空气清新纯净。"
+   ]
+  },
+  "clean": {
+   "c": [
+    "clean energy",
+    "clean water",
+    "keep clean"
+   ],
+   "e": [
+    "Clean energy is the trend.",
+    "清洁能源是趋势。"
+   ]
+  },
+  "green": {
+   "c": [
+    "green area",
+    "green development",
+    "go green"
+   ],
+   "e": [
+    "The city added more green space.",
+    "城市增加了更多绿地。"
+   ]
+  },
+  "society": {
+   "c": [
+    "modern society",
+    "in society",
+    "a society of"
+   ],
+   "e": [
+    "Society is changing rapidly.",
+    "社会正快速变化。"
+   ]
+  },
+  "social": {
+   "c": [
+    "social media",
+    "social problem",
+    "social development"
+   ],
+   "e": [
+    "Social media shapes public opinion.",
+    "社交媒体塑造舆论。"
+   ]
+  },
+  "community": {
+   "c": [
+    "local community",
+    "community service",
+    "a sense of community"
+   ],
+   "e": [
+    "Community service brings neighbors closer.",
+    "社区服务让邻里更亲近。"
+   ]
+  },
+  "public": {
+   "c": [
+    "public transport",
+    "public opinion",
+    "in public"
+   ],
+   "e": [
+    "Public transport needs improvement.",
+    "公共交通需要改善。"
+   ]
+  },
+  "citizen": {
+   "c": [
+    "a senior citizen",
+    "fellow citizens",
+    "a citizen of"
+   ],
+   "e": [
+    "Every citizen has a duty to vote.",
+    "每个公民都有投票的义务。"
+   ]
+  },
+  "population": {
+   "c": [
+    "population growth",
+    "aging population",
+    "a large population"
+   ],
+   "e": [
+    "The aging population is a challenge.",
+    "人口老龄化是个挑战。"
+   ]
+  },
+  "urban": {
+   "c": [
+    "urban area",
+    "urban life",
+    "urban development"
+   ],
+   "e": [
+    "Urban development brings both chances and problems.",
+    "城市发展带来机遇与问题。"
+   ]
+  },
+  "rural": {
+   "c": [
+    "rural area",
+    "rural life",
+    "rural development"
+   ],
+   "e": [
+    "Rural areas lag behind cities.",
+    "农村地区落后于城市。"
+   ]
+  },
+  "city": {
+   "c": [
+    "a modern city",
+    "city life",
+    "a big city"
+   ],
+   "e": [
+    "The city is famous for its history.",
+    "这座城市以历史著称。"
+   ]
+  },
+  "town": {
+   "c": [
+    "a small town",
+    "town center",
+    "in town"
+   ],
+   "e": [
+    "The town is known for its crafts.",
+    "这个镇以手工艺闻名。"
+   ]
+  },
+  "village": {
+   "c": [
+    "a mountain village",
+    "village life",
+    "a fishing village"
+   ],
+   "e": [
+    "The village attracts many tourists.",
+    "这个村庄吸引许多游客。"
+   ]
+  },
+  "infrastructure": {
+   "c": [
+    "infrastructure development",
+    "transport infrastructure"
+   ],
+   "e": [
+    "Infrastructure has been improved greatly.",
+    "基础设施得到大幅改善。"
+   ]
+  },
+  "transport": {
+   "c": [
+    "public transport",
+    "transport system",
+    "means of transport"
+   ],
+   "e": [
+    "Public transport reduces traffic jams.",
+    "公共交通减少拥堵。"
+   ]
+  },
+  "transportation": {
+   "c": [
+    "transportation system",
+    "means of transportation"
+   ],
+   "e": [
+    "The transportation network is convenient.",
+    "交通网络很方便。"
+   ]
+  },
+  "traffic": {
+   "c": [
+    "traffic jam",
+    "traffic accident",
+    "heavy traffic"
+   ],
+   "e": [
+    "Traffic jams are common at rush hour.",
+    "高峰时段堵车很常见。"
+   ]
+  },
+  "facility": {
+   "c": [
+    "public facilities",
+    "medical facilities",
+    "sports facilities"
+   ],
+   "e": [
+    "The area lacks medical facilities.",
+    "该地区缺医疗设施。"
+   ]
+  },
+  "service": {
+   "c": [
+    "public service",
+    "service quality",
+    "customer service"
+   ],
+   "e": [
+    "Public services have improved.",
+    "公共服务有所改善。"
+   ]
+  },
+  "welfare": {
+   "c": [
+    "social welfare",
+    "welfare system",
+    "public welfare"
+   ],
+   "e": [
+    "The welfare system protects the poor.",
+    "福利制度保护穷人。"
+   ]
+  },
+  "poverty": {
+   "c": [
+    "poverty line",
+    "live in poverty",
+    "reduce poverty"
+   ],
+   "e": [
+    "The reform lifted millions out of poverty.",
+    "改革使数百万人脱贫。"
+   ]
+  },
+  "equality": {
+   "c": [
+    "gender equality",
+    "equality before the law"
+   ],
+   "e": [
+    "Gender equality is progressing slowly.",
+    "性别平等进展缓慢。"
+   ]
+  },
+  "justice": {
+   "c": [
+    "social justice",
+    "a sense of justice",
+    "do justice to"
+   ],
+   "e": [
+    "The law ensures justice for all.",
+    "法律保障人人享有公正。"
+   ]
+  },
+  "fair": {
+   "c": [
+    "a fair chance",
+    "fair competition",
+    "be fair to"
+   ],
+   "e": [
+    "Everyone deserves a fair chance.",
+    "每个人都应得到公平的机会。"
+   ]
+  },
+  "responsibility": {
+   "c": [
+    "take responsibility",
+    "a sense of responsibility",
+    "social responsibility"
+   ],
+   "e": [
+    "Companies have social responsibility.",
+    "企业有社会责任。"
+   ]
+  },
+  "duty": {
+   "c": [
+    "on duty",
+    "a duty to",
+    "do one's duty"
+   ],
+   "e": [
+    "It is our duty to protect the environment.",
+    "保护环境是我们的责任。"
+   ]
+  },
+  "policy": {
+   "c": [
+    "a policy on",
+    "carry out a policy",
+    "government policy"
+   ],
+   "e": [
+    "The government introduced a new policy.",
+    "政府出台了新政策。"
+   ]
+  },
+  "government": {
+   "c": [
+    "the local government",
+    "government policy",
+    "the government of"
+   ],
+   "e": [
+    "The government invested in rural schools.",
+    "政府投资农村学校。"
+   ]
+  },
+  "official": {
+   "c": [
+    "an official visit",
+    "government official",
+    "an official statement"
+   ],
+   "e": [
+    "The officials visited the village.",
+    "官员们视察了这个村庄。"
+   ]
+  },
+  "authority": {
+   "c": [
+    "the local authority",
+    "authority over",
+    "in authority"
+   ],
+   "e": [
+    "Local authorities manage the project.",
+    "地方当局管理该项目。"
+   ]
+  },
+  "law": {
+   "c": [
+    "the law",
+    "pass a law",
+    "by law"
+   ],
+   "e": [
+    "The law protects cultural heritage.",
+    "法律保护文化遗产。"
+   ]
+  },
+  "legal": {
+   "c": [
+    "legal system",
+    "legal rights",
+    "legal action"
+   ],
+   "e": [
+    "Everyone has equal legal rights.",
+    "人人享有平等的法律权利。"
+   ]
+  },
+  "regulation": {
+   "c": [
+    "rules and regulations",
+    "traffic regulation",
+    "tighten regulations"
+   ],
+   "e": [
+    "New regulations limit emissions.",
+    "新规限制排放。"
+   ]
+  },
+  "security": {
+   "c": [
+    "food security",
+    "national security",
+    "social security"
+   ],
+   "e": [
+    "Food security matters to every country.",
+    "粮食安全对每个国家都很重要。"
+   ]
+  },
+  "safety": {
+   "c": [
+    "food safety",
+    "traffic safety",
+    "safety measures"
+   ],
+   "e": [
+    "Food safety is a public concern.",
+    "食品安全是公众关注的问题。"
+   ]
+  },
+  "crime": {
+   "c": [
+    "commit a crime",
+    "crime rate",
+    "fight crime"
+   ],
+   "e": [
+    "The crime rate has fallen.",
+    "犯罪率下降。"
+   ]
+  },
+  "violence": {
+   "c": [
+    "domestic violence",
+    "violence against",
+    "reduce violence"
+   ],
+   "e": [
+    "Violence in media affects children.",
+    "媒体暴力影响儿童。"
+   ]
+  },
+  "conflict": {
+   "c": [
+    "conflict between",
+    "resolve a conflict",
+    "in conflict with"
+   ],
+   "e": [
+    "The two sides resolved the conflict.",
+    "双方解决了冲突。"
+   ]
+  },
+  "harmony": {
+   "c": [
+    "in harmony with",
+    "live in harmony",
+    "social harmony"
+   ],
+   "e": [
+    "People live in harmony with nature here.",
+    "这里的人与自然和谐相处。"
+   ]
+  },
+  "stable": {
+   "c": [
+    "a stable job",
+    "remain stable",
+    "stable development"
+   ],
+   "e": [
+    "Prices have remained stable.",
+    "价格保持稳定。"
+   ]
+  },
+  "stability": {
+   "c": [
+    "social stability",
+    "maintain stability"
+   ],
+   "e": [
+    "Social stability is the basis of development.",
+    "社会稳定是发展的基础。"
+   ]
+  },
+  "order": {
+   "c": [
+    "in order to",
+    "social order",
+    "in order"
+   ],
+   "e": [
+    "The new law maintains social order.",
+    "新法律维护社会秩序。"
+   ]
+  },
+  "system": {
+   "c": [
+    "the education system",
+    "a system of",
+    "social system"
+   ],
+   "e": [
+    "The education system is being reformed.",
+    "教育体制正在改革。"
+   ]
+  },
+  "structure": {
+   "c": [
+    "social structure",
+    "the structure of",
+    "organizational structure"
+   ],
+   "e": [
+    "The economic structure is changing.",
+    "经济结构正在变化。"
+   ]
+  },
+  "organization": {
+   "c": [
+    "an international organization",
+    "non-profit organization"
+   ],
+   "e": [
+    "The organization helps poor children.",
+    "这个组织帮助贫困儿童。"
+   ]
+  },
+  "institution": {
+   "c": [
+    "a financial institution",
+    "educational institution"
+   ],
+   "e": [
+    "Universities are public institutions.",
+    "大学是公共机构。"
+   ]
+  },
+  "committee": {
+   "c": [
+    "the organizing committee",
+    "a committee of"
+   ],
+   "e": [
+    "The committee approved the plan.",
+    "委员会批准了该计划。"
+   ]
+  },
+  "family": {
+   "c": [
+    "family member",
+    "start a family",
+    "family life"
+   ],
+   "e": [
+    "Family is the basic unit of society.",
+    "家庭是社会的基本单位。"
+   ]
+  },
+  "parent": {
+   "c": [
+    "parents",
+    "parental care",
+    "parent-child relationship"
+   ],
+   "e": [
+    "Parents play a key role in education.",
+    "父母在教育中起关键作用。"
+   ]
+  },
+  "generation": {
+   "c": [
+    "the younger generation",
+    "generation gap",
+    "from generation to generation"
+   ],
+   "e": [
+    "The younger generation embraces new ideas.",
+    "年轻一代接受新观念。"
+   ]
+  },
+  "elder": {
+   "c": [
+    "the elderly",
+    "elder brother",
+    "respect elders"
+   ],
+   "e": [
+    "We should respect the elderly.",
+    "我们应尊敬长辈。"
+   ]
+  },
+  "youth": {
+   "c": [
+    "the youth",
+    "youth culture",
+    "in one's youth"
+   ],
+   "e": [
+    "Youth is a time of energy and hope.",
+    "青春是充满活力与希望的时期。"
+   ]
+  },
+  "child": {
+   "c": [
+    "a child",
+    "childhood",
+    "raise a child"
+   ],
+   "e": [
+    "Every child deserves a good education.",
+    "每个孩子都应受到良好教育。"
+   ]
+  },
+  "teenager": {
+   "c": [
+    "a teenager",
+    "the teenage years"
+   ],
+   "e": [
+    "Teenagers are easily influenced by peers.",
+    "青少年容易受同龄人影响。"
+   ]
+  },
+  "adult": {
+   "c": [
+    "an adult",
+    "adult education",
+    "become an adult"
+   ],
+   "e": [
+    "Children grow into adults.",
+    "孩子长大成人。"
+   ]
+  },
+  "marriage": {
+   "c": [
+    "a happy marriage",
+    "marriage rate",
+    "arrange a marriage"
+   ],
+   "e": [
+    "Marriage is based on mutual respect.",
+    "婚姻建立在相互尊重之上。"
+   ]
+  },
+  "couple": {
+   "c": [
+    "a married couple",
+    "a couple of",
+    "a young couple"
+   ],
+   "e": [
+    "The young couple moved to the city.",
+    "这对年轻夫妇搬到了城市。"
+   ]
+  },
+  "relative": {
+   "c": [
+    "a close relative",
+    "relatives and friends",
+    "relative to"
+   ],
+   "e": [
+    "Relatives gather during the festival.",
+    "节日期间亲戚团聚。"
+   ]
+  },
+  "neighbor": {
+   "c": [
+    "a next-door neighbor",
+    "a neighboring country",
+    "a good neighbor"
+   ],
+   "e": [
+    "Neighbors help each other.",
+    "邻里互相帮助。"
+   ]
+  },
+  "friendship": {
+   "c": [
+    "build friendship",
+    "a lasting friendship",
+    "friendship between"
+   ],
+   "e": [
+    "Friendship is based on trust.",
+    "友谊建立在信任之上。"
+   ]
+  },
+  "companion": {
+   "c": [
+    "a travel companion",
+    "a close companion"
+   ],
+   "e": [
+    "Books are good companions.",
+    "书是良伴。"
+   ]
+  },
+  "partner": {
+   "c": [
+    "a business partner",
+    "a trading partner",
+    "a life partner"
+   ],
+   "e": [
+    "The two countries are trading partners.",
+    "两国是贸易伙伴。"
+   ]
+  },
+  "relationship": {
+   "c": [
+    "build a relationship",
+    "the relationship between",
+    "a close relationship"
+   ],
+   "e": [
+    "The relationship between the two countries has improved.",
+    "两国关系有所改善。"
+   ]
+  },
+  "contact": {
+   "c": [
+    "keep in contact",
+    "contact with",
+    "lose contact"
+   ],
+   "e": [
+    "We keep in contact through social media.",
+    "我们通过社交媒体保持联系。"
+   ]
+  },
+  "interact": {
+   "c": [
+    "interact with",
+    "interact socially"
+   ],
+   "e": [
+    "Children learn by interacting with others.",
+    "孩子在与人交往中学习。"
+   ]
+  },
+  "interaction": {
+   "c": [
+    "social interaction",
+    "face-to-face interaction"
+   ],
+   "e": [
+    "Online interaction has replaced some face-to-face contact.",
+    "线上互动取代了部分面对面交流。"
+   ]
+  },
+  "communicate": {
+   "c": [
+    "communicate with",
+    "communicate ideas",
+    "communicate effectively"
+   ],
+   "e": [
+    "Language helps us communicate.",
+    "语言帮助我们交流。"
+   ]
+  },
+  "conversation": {
+   "c": [
+    "have a conversation",
+    "a conversation with",
+    "in conversation"
+   ],
+   "e": [
+    "They had a long conversation about the future.",
+    "他们就未来长谈了一番。"
+   ]
+  },
+  "trust": {
+   "c": [
+    "build trust",
+    "trust in",
+    "mutual trust"
+   ],
+   "e": [
+    "Trust is the basis of any relationship.",
+    "信任是任何关系的基础。"
+   ]
+  },
+  "respect": {
+   "c": [
+    "show respect for",
+    "respect for",
+    "mutual respect"
+   ],
+   "e": [
+    "We should show respect for different cultures.",
+    "我们应尊重不同文化。"
+   ]
+  },
+  "tolerate": {
+   "c": [
+    "tolerate differences",
+    "cannot tolerate"
+   ],
+   "e": [
+    "People should tolerate different opinions.",
+    "人们应容忍不同意见。"
+   ]
+  },
+  "tolerance": {
+   "c": [
+    "religious tolerance",
+    "tolerance of",
+    "show tolerance"
+   ],
+   "e": [
+    "Tolerance makes society harmonious.",
+    "宽容使社会和谐。"
+   ]
+  },
+  "understand": {
+   "c": [
+    "understand each other",
+    "understand that",
+    "fully understand"
+   ],
+   "e": [
+    "Understanding each other reduces conflict.",
+    "相互理解减少冲突。"
+   ]
+  },
+  "understanding": {
+   "c": [
+    "mutual understanding",
+    "a deep understanding of"
+   ],
+   "e": [
+    "Cultural exchange promotes mutual understanding.",
+    "文化交流促进相互理解。"
+   ]
+  },
+  "care": {
+   "c": [
+    "take care of",
+    "care about",
+    "with care"
+   ],
+   "e": [
+    "Parents care about their children's future.",
+    "父母关心孩子的未来。"
+   ]
+  },
+  "support": {
+   "c": [
+    "support sb in sth",
+    "in support of",
+    "financial support"
+   ],
+   "e": [
+    "Family support helps students succeed.",
+    "家庭支持帮助学生成功。"
+   ]
+  },
+  "help": {
+   "c": [
+    "help sb with sth",
+    "help out",
+    "a helping hand"
+   ],
+   "e": [
+    "Neighbors helped each other after the flood.",
+    "洪水后邻里互相帮助。"
+   ]
+  },
+  "share": {
+   "c": [
+    "share sth with sb",
+    "share in",
+    "a fair share"
+   ],
+   "e": [
+    "She shared her experience with the class.",
+    "她和全班分享了自己的经历。"
+   ]
+  },
+  "cooperate": {
+   "c": [
+    "cooperate with",
+    "cooperate in"
+   ],
+   "e": [
+    "The two sides agreed to cooperate.",
+    "双方同意合作。"
+   ]
+  },
+  "unite": {
+   "c": [
+    "unite against",
+    "unite as",
+    "be united"
+   ],
+   "e": [
+    "The disaster united the community.",
+    "灾难让社区团结起来。"
+   ]
+  },
+  "unity": {
+   "c": [
+    "national unity",
+    "in unity",
+    "the unity of"
+   ],
+   "e": [
+    "Unity is strength.",
+    "团结就是力量。"
+   ]
+  },
+  "loyalty": {
+   "c": [
+    "loyalty to",
+    "show loyalty"
+   ],
+   "e": [
+    "Loyalty to friends is valued.",
+    "忠诚于朋友受到重视。"
+   ]
+  },
+  "honest": {
+   "c": [
+    "be honest with",
+    "an honest answer",
+    "to be honest"
+   ],
+   "e": [
+    "An honest person is trusted.",
+    "诚实的人受信任。"
+   ]
+  },
+  "sincerity": {
+   "c": [
+    "with sincerity",
+    "the sincerity of"
+   ],
+   "e": [
+    "He spoke with sincerity.",
+    "他真诚地讲话。"
+   ]
+  },
+  "kindness": {
+   "c": [
+    "show kindness",
+    "kindness to",
+    "out of kindness"
+   ],
+   "e": [
+    "Small acts of kindness matter.",
+    "小小的善举很重要。"
+   ]
+  },
+  "character": {
+   "c": [
+    "a strong character",
+    "character building",
+    "in character"
+   ],
+   "e": [
+    "Hard work builds character.",
+    "艰苦的工作塑造品格。"
+   ]
+  },
+  "personality": {
+   "c": [
+    "a strong personality",
+    "personality trait",
+    "personality development"
+   ],
+   "e": [
+    "Environment shapes personality.",
+    "环境塑造性格。"
+   ]
+  },
+  "quality": {
+   "c": [
+    "quality of life",
+    "high quality",
+    "a quality of"
+   ],
+   "e": [
+    "Quality of life has improved.",
+    "生活质量提高了。"
+   ]
+  },
+  "virtue": {
+   "c": [
+    "a virtue",
+    "by virtue of",
+    "traditional virtues"
+   ],
+   "e": [
+    "Honesty is a virtue.",
+    "诚实是一种美德。"
+   ]
+  },
+  "honesty": {
+   "c": [
+    "in all honesty",
+    "honesty and trust"
+   ],
+   "e": [
+    "Honesty is the best policy.",
+    "诚实为上策。"
+   ]
+  },
+  "courage": {
+   "c": [
+    "have the courage to",
+    "lack courage",
+    "take courage"
+   ],
+   "e": [
+    "It takes courage to admit mistakes.",
+    "承认错误需要勇气。"
+   ]
+  },
+  "brave": {
+   "c": [
+    "be brave enough",
+    "a brave decision"
+   ],
+   "e": [
+    "She was brave enough to speak up.",
+    "她勇敢地发声。"
+   ]
+  },
+  "confident": {
+   "c": [
+    "confident in",
+    "feel confident",
+    "a confident person"
+   ],
+   "e": [
+    "Practice makes you confident.",
+    "练习让你自信。"
+   ]
+  },
+  "confidence": {
+   "c": [
+    "build confidence",
+    "lose confidence",
+    "with confidence"
+   ],
+   "e": [
+    "Success builds confidence.",
+    "成功建立自信。"
+   ]
+  },
+  "optimistic": {
+   "c": [
+    "optimistic about",
+    "an optimistic view"
+   ],
+   "e": [
+    "Young people are optimistic about the future.",
+    "年轻人对未来乐观。"
+   ]
+  },
+  "positive": {
+   "c": [
+    "a positive attitude",
+    "positive influence",
+    "positive effect"
+   ],
+   "e": [
+    "A positive attitude helps overcome difficulties.",
+    "积极的态度有助于克服困难。"
+   ]
+  },
+  "negative": {
+   "c": [
+    "a negative effect",
+    "negative attitude",
+    "negative influence"
+   ],
+   "e": [
+    "Stress has a negative effect on health.",
+    "压力对健康有负面影响。"
+   ]
+  },
+  "attitude": {
+   "c": [
+    "a positive attitude",
+    "attitude towards",
+    "change one's attitude"
+   ],
+   "e": [
+    "Attitude determines success.",
+    "态度决定成败。"
+   ]
+  },
+  "ambitious": {
+   "c": [
+    "an ambitious plan",
+    "be ambitious for"
+   ],
+   "e": [
+    "She has an ambitious plan for the future.",
+    "她对未来有雄心勃勃的计划。"
+   ]
+  },
+  "ambition": {
+   "c": [
+    "achieve one's ambition",
+    "a lifelong ambition"
+   ],
+   "e": [
+    "His ambition is to become a doctor.",
+    "他的志向是成为医生。"
+   ]
+  },
+  "diligent": {
+   "c": [
+    "a diligent student",
+    "be diligent in"
+   ],
+   "e": [
+    "Diligence leads to success.",
+    "勤奋通向成功。"
+   ]
+  },
+  "diligence": {
+   "c": [
+    "with diligence",
+    "hard work and diligence"
+   ],
+   "e": [
+    "Success comes from diligence.",
+    "成功来自勤奋。"
+   ]
+  },
+  "effort": {
+   "c": [
+    "make an effort",
+    "spare no effort",
+    "in an effort to"
+   ],
+   "e": [
+    "He made great efforts to improve.",
+    "他为进步付出巨大努力。"
+   ]
+  },
+  "struggle": {
+   "c": [
+    "struggle with",
+    "struggle against",
+    "a struggle for"
+   ],
+   "e": [
+    "Many families struggle with rising costs.",
+    "许多家庭为上涨的开支发愁。"
+   ]
+  },
+  "persist": {
+   "c": [
+    "persist in",
+    "persist with"
+   ],
+   "e": [
+    "She persisted in her studies despite difficulties.",
+    "尽管困难她仍坚持学习。"
+   ]
+  },
+  "persistence": {
+   "c": [
+    "with persistence",
+    "the persistence of"
+   ],
+   "e": [
+    "Persistence is the key to success.",
+    "坚持是成功的关键。"
+   ]
+  },
+  "patience": {
+   "c": [
+    "have patience",
+    "lose patience",
+    "with patience"
+   ],
+   "e": [
+    "Learning a language requires patience.",
+    "学语言需要耐心。"
+   ]
+  },
+  "patient": {
+   "c": [
+    "be patient with",
+    "a patient"
+   ],
+   "e": [
+    "Teachers should be patient with students.",
+    "老师应对学生有耐心。"
+   ]
+  },
+  "endure": {
+   "c": [
+    "endure hardship",
+    "endure pain",
+    "cannot endure"
+   ],
+   "e": [
+    "They endured great hardship.",
+    "他们忍受了巨大艰辛。"
+   ]
+  },
+  "overcome": {
+   "c": [
+    "overcome difficulties",
+    "overcome obstacles",
+    "overcome fear"
+   ],
+   "e": [
+    "She overcame many difficulties to succeed.",
+    "她克服许多困难才成功。"
+   ]
+  },
+  "challenge": {
+   "c": [
+    "face a challenge",
+    "meet the challenge",
+    "a challenge to"
+   ],
+   "e": [
+    "Climate change is a global challenge.",
+    "气候变化是全球挑战。"
+   ]
+  },
+  "difficulty": {
+   "c": [
+    "have difficulty in",
+    "with difficulty",
+    "a difficulty"
+   ],
+   "e": [
+    "He had difficulty finding a job.",
+    "他找工作有困难。"
+   ]
+  },
+  "hardship": {
+   "c": [
+    "endure hardship",
+    "economic hardship"
+   ],
+   "e": [
+    "The family suffered great hardship.",
+    "这个家庭历经艰辛。"
+   ]
+  },
+  "failure": {
+   "c": [
+    "end in failure",
+    "a failure to",
+    "learn from failure"
+   ],
+   "e": [
+    "Failure is the mother of success.",
+    "失败是成功之母。"
+   ]
+  },
+  "succeed": {
+   "c": [
+    "succeed in",
+    "succeed as",
+    "succeed at"
+   ],
+   "e": [
+    "She succeeded in passing the exam.",
+    "她成功通过考试。"
+   ]
+  },
+  "success": {
+   "c": [
+    "achieve success",
+    "a great success",
+    "the key to success"
+   ],
+   "e": [
+    "Hard work is the key to success.",
+    "努力是成功的关键。"
+   ]
+  },
+  "achievement": {
+   "c": [
+    "a great achievement",
+    "a sense of achievement"
+   ],
+   "e": [
+    "The project was a great achievement.",
+    "这个项目是重大成就。"
+   ]
+  },
+  "accomplish": {
+   "c": [
+    "accomplish a task",
+    "accomplish one's goal"
+   ],
+   "e": [
+    "They accomplished the task on time.",
+    "他们按时完成了任务。"
+   ]
+  },
+  "progress": {
+   "c": [
+    "make progress",
+    "in progress",
+    "progress in"
+   ],
+   "e": [
+    "She has made great progress in English.",
+    "她英语进步很大。"
+   ]
+  },
+  "improve": {
+   "c": [
+    "improve quality",
+    "improve on",
+    "improve greatly"
+   ],
+   "e": [
+    "Living standards have improved.",
+    "生活水平提高了。"
+   ]
+  },
+  "improvement": {
+   "c": [
+    "an improvement in",
+    "room for improvement"
+   ],
+   "e": [
+    "There is room for improvement.",
+    "还有改进空间。"
+   ]
+  },
+  "mature": {
+   "c": [
+    "mature into",
+    "a mature attitude"
+   ],
+   "e": [
+    "Children mature at different rates.",
+    "孩子成熟的速度不同。"
+   ]
+  },
+  "experience": {
+   "c": [
+    "gain experience",
+    "work experience",
+    "experience in"
+   ],
+   "e": [
+    "Travel broadens experience.",
+    "旅行增长阅历。"
+   ]
+  },
+  "reflect": {
+   "c": [
+    "reflect on",
+    "reflect the reality",
+    "be reflected in"
+   ],
+   "e": [
+    "Art reflects social change.",
+    "艺术反映社会变化。"
+   ]
+  },
+  "reflection": {
+   "c": [
+    "on reflection",
+    "a reflection of",
+    "self-reflection"
+   ],
+   "e": [
+    "The novel is a reflection of the times.",
+    "这部小说是时代的反映。"
+   ]
+  },
+  "learn": {
+   "c": [
+    "learn from",
+    "learn to do",
+    "learn about"
+   ],
+   "e": [
+    "We learn from our mistakes.",
+    "我们从错误中学习。"
+   ]
+  },
+  "adapt": {
+   "c": [
+    "adapt to",
+    "adapt oneself to",
+    "adapt quickly"
+   ],
+   "e": [
+    "People must adapt to new technology.",
+    "人们必须适应新技术。"
+   ]
+  },
+  "adjust": {
+   "c": [
+    "adjust to",
+    "adjust oneself",
+    "adjust the plan"
+   ],
+   "e": [
+    "It takes time to adjust to city life.",
+    "适应城市生活需要时间。"
+   ]
+  },
+  "balance": {
+   "c": [
+    "keep a balance",
+    "balance between",
+    "work-life balance"
+   ],
+   "e": [
+    "We should balance work and life.",
+    "我们应平衡工作与生活。"
+   ]
+  },
+  "mental": {
+   "c": [
+    "mental health",
+    "mental pressure",
+    "mental state"
+   ],
+   "e": [
+    "Mental health deserves attention.",
+    "心理健康值得关注。"
+   ]
+  },
+  "pressure": {
+   "c": [
+    "under pressure",
+    "pressure from",
+    "put pressure on"
+   ],
+   "e": [
+    "Students face great pressure from exams.",
+    "学生面临考试压力。"
+   ]
+  },
+  "stress": {
+   "c": [
+    "under stress",
+    "stress management",
+    "relieve stress"
+   ],
+   "e": [
+    "Exercise helps relieve stress.",
+    "运动有助于缓解压力。"
+   ]
+  },
+  "health": {
+   "c": [
+    "good health",
+    "in good health",
+    "health care"
+   ],
+   "e": [
+    "Good health is more important than wealth.",
+    "健康比财富更重要。"
+   ]
+  },
+  "healthy": {
+   "c": [
+    "a healthy diet",
+    "keep healthy",
+    "a healthy lifestyle"
+   ],
+   "e": [
+    "A healthy lifestyle prevents disease.",
+    "健康的生活方式预防疾病。"
+   ]
+  },
+  "disease": {
+   "c": [
+    "a serious disease",
+    "heart disease",
+    "prevent disease"
+   ],
+   "e": [
+    "The disease spreads quickly in crowded places.",
+    "疾病在拥挤的地方传播很快。"
+   ]
+  },
+  "illness": {
+   "c": [
+    "a serious illness",
+    "mental illness",
+    "recover from illness"
+   ],
+   "e": [
+    "He recovered from a long illness.",
+    "他从久病中康复。"
+   ]
+  },
+  "medicine": {
+   "c": [
+    "take medicine",
+    "traditional Chinese medicine",
+    "modern medicine"
+   ],
+   "e": [
+    "Traditional Chinese medicine has a long history.",
+    "中医药历史悠久。"
+   ]
+  },
+  "medical": {
+   "c": [
+    "medical care",
+    "medical treatment",
+    "medical staff"
+   ],
+   "e": [
+    "Medical care has improved in rural areas.",
+    "农村医疗有所改善。"
+   ]
+  },
+  "hospital": {
+   "c": [
+    "go to hospital",
+    "in hospital",
+    "a general hospital"
+   ],
+   "e": [
+    "The hospital serves the whole district.",
+    "这家医院服务整个区。"
+   ]
+  },
+  "doctor": {
+   "c": [
+    "see a doctor",
+    "a family doctor",
+    "doctor's advice"
+   ],
+   "e": [
+    "You should see a doctor at once.",
+    "你应该马上去看医生。"
+   ]
+  },
+  "treatment": {
+   "c": [
+    "receive treatment",
+    "medical treatment",
+    "treatment for"
+   ],
+   "e": [
+    "Early treatment improves the chance of recovery.",
+    "早期治疗提高康复机会。"
+   ]
+  },
+  "cure": {
+   "c": [
+    "cure a disease",
+    "a cure for",
+    "be cured"
+   ],
+   "e": [
+    "There is no cure for the common cold.",
+    "普通感冒无法治愈。"
+   ]
+  },
+  "therapy": {
+   "c": [
+    "physical therapy",
+    "therapy for"
+   ],
+   "e": [
+    "Music therapy helps reduce anxiety.",
+    "音乐疗法有助于减轻焦虑。"
+   ]
+  },
+  "drug": {
+   "c": [
+    "take drugs",
+    "drug abuse",
+    "a new drug"
+   ],
+   "e": [
+    "The new drug is effective.",
+    "这种新药很有效。"
+   ]
+  },
+  "prescription": {
+   "c": [
+    "a prescription for",
+    "write a prescription"
+   ],
+   "e": [
+    "The doctor wrote a prescription.",
+    "医生开了处方。"
+   ]
+  },
+  "surgery": {
+   "c": [
+    "have surgery",
+    "heart surgery"
+   ],
+   "e": [
+    "He had surgery on his knee.",
+    "他做了膝盖手术。"
+   ]
+  },
+  "recover": {
+   "c": [
+    "recover from",
+    "recover quickly",
+    "fully recover"
+   ],
+   "e": [
+    "She recovered from the flu in a week.",
+    "她一周内从流感中康复。"
+   ]
+  },
+  "recovery": {
+   "c": [
+    "economic recovery",
+    "recovery from",
+    "a quick recovery"
+   ],
+   "e": [
+    "The economy is showing signs of recovery.",
+    "经济正显现复苏迹象。"
+   ]
+  },
+  "prevention": {
+   "c": [
+    "disease prevention",
+    "the prevention of"
+   ],
+   "e": [
+    "Prevention is better than cure.",
+    "预防胜于治疗。"
+   ]
+  },
+  "prevent": {
+   "c": [
+    "prevent disease",
+    "prevent from",
+    "prevent the spread"
+   ],
+   "e": [
+    "Washing hands prevents the spread of viruses.",
+    "洗手防止病毒传播。"
+   ]
+  },
+  "immune": {
+   "c": [
+    "immune system",
+    "be immune to"
+   ],
+   "e": [
+    "Exercise strengthens the immune system.",
+    "运动增强免疫系统。"
+   ]
+  },
+  "nutrition": {
+   "c": [
+    "good nutrition",
+    "nutrition education"
+   ],
+   "e": [
+    "Good nutrition is vital for children.",
+    "良好营养对儿童至关重要。"
+   ]
+  },
+  "diet": {
+   "c": [
+    "a balanced diet",
+    "go on a diet",
+    "diet habits"
+   ],
+   "e": [
+    "A balanced diet keeps you healthy.",
+    "均衡饮食让你保持健康。"
+   ]
+  },
+  "vitamin": {
+   "c": [
+    "vitamin C",
+    "take vitamins"
+   ],
+   "e": [
+    "Fresh fruit is rich in vitamins.",
+    "新鲜水果富含维生素。"
+   ]
+  },
+  "exercise": {
+   "c": [
+    "take exercise",
+    "regular exercise",
+    "exercise regularly"
+   ],
+   "e": [
+    "Regular exercise improves health.",
+    "规律运动改善健康。"
+   ]
+  },
+  "fitness": {
+   "c": [
+    "physical fitness",
+    "fitness center"
+   ],
+   "e": [
+    "The city built many fitness facilities.",
+    "城市建了许多健身设施。"
+   ]
+  },
+  "sleep": {
+   "c": [
+    "get enough sleep",
+    "lack of sleep",
+    "sleep well"
+   ],
+   "e": [
+    "Lack of sleep affects memory.",
+    "睡眠不足影响记忆。"
+   ]
+  },
+  "relax": {
+   "c": [
+    "relax oneself",
+    "relax and enjoy"
+   ],
+   "e": [
+    "People need time to relax.",
+    "人们需要时间放松。"
+   ]
+  },
+  "fatigue": {
+   "c": [
+    "mental fatigue",
+    "suffer from fatigue"
+   ],
+   "e": [
+    "Long working hours cause fatigue.",
+    "长时间工作导致疲劳。"
+   ]
+  },
+  "obesity": {
+   "c": [
+    "childhood obesity",
+    "obesity rate"
+   ],
+   "e": [
+    "Childhood obesity is rising.",
+    "儿童肥胖率在上升。"
+   ]
+  },
+  "diabetes": {
+   "c": [
+    "type 2 diabetes",
+    "suffer from diabetes"
+   ],
+   "e": [
+    "Diabetes requires long-term care.",
+    "糖尿病需要长期护理。"
+   ]
+  },
+  "cancer": {
+   "c": [
+    "lung cancer",
+    "cancer treatment",
+    "fight cancer"
+   ],
+   "e": [
+    "Smoking increases the risk of cancer.",
+    "吸烟增加患癌风险。"
+   ]
+  },
+  "virus": {
+   "c": [
+    "a virus",
+    "computer virus",
+    "the spread of virus"
+   ],
+   "e": [
+    "The virus spreads through the air.",
+    "病毒通过空气传播。"
+   ]
+  },
+  "infection": {
+   "c": [
+    "a serious infection",
+    "prevent infection"
+   ],
+   "e": [
+    "The wound caused an infection.",
+    "伤口引起感染。"
+   ]
+  },
+  "vaccine": {
+   "c": [
+    "develop a vaccine",
+    "a vaccine against"
+   ],
+   "e": [
+    "Scientists developed a vaccine quickly.",
+    "科学家迅速研发出疫苗。"
+   ]
+  },
+  "symptom": {
+   "c": [
+    "a symptom of",
+    "show symptoms"
+   ],
+   "e": [
+    "Fever is a common symptom.",
+    "发烧是常见症状。"
+   ]
+  },
+  "diagnosis": {
+   "c": [
+    "make a diagnosis",
+    "early diagnosis"
+   ],
+   "e": [
+    "Early diagnosis saves lives.",
+    "早期诊断能救命。"
+   ]
+  },
+  "emergency": {
+   "c": [
+    "in an emergency",
+    "emergency room",
+    "emergency measures"
+   ],
+   "e": [
+    "Call this number in an emergency.",
+    "紧急情况打这个号码。"
+   ]
+  },
+  "ambulance": {
+   "c": [
+    "call an ambulance",
+    "an ambulance crew"
+   ],
+   "e": [
+    "An ambulance arrived within minutes.",
+    "救护车几分钟内到达。"
+   ]
+  },
+  "insurance": {
+   "c": [
+    "health insurance",
+    "life insurance",
+    "take out insurance"
+   ],
+   "e": [
+    "Health insurance covers most costs.",
+    "医疗保险覆盖大部分费用。"
+   ]
+  },
+  "hygiene": {
+   "c": [
+    "personal hygiene",
+    "food hygiene"
+   ],
+   "e": [
+    "Good hygiene prevents disease.",
+    "良好卫生预防疾病。"
+   ]
+  },
+  "sanitary": {
+   "c": [
+    "sanitary conditions",
+    "sanitary facilities"
+   ],
+   "e": [
+    "Sanitary conditions have improved.",
+    "卫生条件有所改善。"
+   ]
+  },
+  "psychological": {
+   "c": [
+    "psychological pressure",
+    "psychological problem"
+   ],
+   "e": [
+    "Psychological support is important for patients.",
+    "心理支持对病人很重要。"
+   ]
+  },
+  "emotion": {
+   "c": [
+    "express emotion",
+    "control one's emotions"
+   ],
+   "e": [
+    "Music can express deep emotion.",
+    "音乐能表达深沉的情感。"
+   ]
+  },
+  "mood": {
+   "c": [
+    "in a good mood",
+    "a bad mood",
+    "mood swings"
+   ],
+   "e": [
+    "The festival puts people in a good mood.",
+    "节日让人心情愉快。"
+   ]
+  },
+  "anxiety": {
+   "c": [
+    "social anxiety",
+    "reduce anxiety"
+   ],
+   "e": [
+    "Exercise reduces anxiety.",
+    "运动减轻焦虑。"
+   ]
+  },
+  "depression": {
+   "c": [
+    "suffer from depression",
+    "economic depression"
+   ],
+   "e": [
+    "Depression is a common mental problem.",
+    "抑郁是常见的心理问题。"
+   ]
+  },
+  "express": {
+   "c": [
+    "express one's opinion",
+    "express gratitude",
+    "express concern"
+   ],
+   "e": [
+    "People use art to express feelings.",
+    "人们用艺术表达情感。"
+   ]
+  },
+  "expression": {
+   "c": [
+    "facial expression",
+    "an expression of",
+    "freedom of expression"
+   ],
+   "e": [
+    "His expression showed surprise.",
+    "他的表情显出惊讶。"
+   ]
+  },
+  "describe": {
+   "c": [
+    "describe sth as",
+    "describe in detail",
+    "describe to"
+   ],
+   "e": [
+    "The writer described village life vividly.",
+    "作家生动地描写了乡村生活。"
+   ]
+  },
+  "explain": {
+   "c": [
+    "explain to",
+    "explain why",
+    "explain oneself"
+   ],
+   "e": [
+    "Teachers should explain the reasons.",
+    "老师应解释原因。"
+   ]
+  },
+  "claim": {
+   "c": [
+    "claim that",
+    "claim to be",
+    "a claim for"
+   ],
+   "e": [
+    "Some people claim that technology isolates us.",
+    "有人声称科技让我们孤立。"
+   ]
+  },
+  "argue": {
+   "c": [
+    "argue with",
+    "argue that",
+    "argue against"
+   ],
+   "e": [
+    "Some argue that homework is necessary.",
+    "有人认为作业是必要的。"
+   ]
+  },
+  "debate": {
+   "c": [
+    "debate on",
+    "a heated debate",
+    "debate over"
+   ],
+   "e": [
+    "The issue caused a heated debate.",
+    "这个问题引发激烈争论。"
+   ]
+  },
+  "discuss": {
+   "c": [
+    "discuss with",
+    "discuss sth",
+    "discuss in detail"
+   ],
+   "e": [
+    "They discussed the plan at the meeting.",
+    "他们在会上讨论了计划。"
+   ]
+  },
+  "opinion": {
+   "c": [
+    "in my opinion",
+    "public opinion",
+    "an opinion on"
+   ],
+   "e": [
+    "In my opinion, practice matters most.",
+    "我认为实践最重要。"
+   ]
+  },
+  "view": {
+   "c": [
+    "in view of",
+    "a point of view",
+    "take the view"
+   ],
+   "e": [
+    "Many people hold a different view.",
+    "许多人持不同看法。"
+   ]
+  },
+  "viewpoint": {
+   "c": [
+    "from the viewpoint of",
+    "a personal viewpoint"
+   ],
+   "e": [
+    "From an economic viewpoint, the policy works.",
+    "从经济角度看，政策有效。"
+   ]
+  },
+  "perspective": {
+   "c": [
+    "from a perspective",
+    "a fresh perspective"
+   ],
+   "e": [
+    "Travel gives you a new perspective.",
+    "旅行给你新视角。"
+   ]
+  },
+  "idea": {
+   "c": [
+    "have an idea",
+    "a good idea",
+    "the idea of"
+   ],
+   "e": [
+    "He had an idea for a new product.",
+    "他有了新产品的主意。"
+   ]
+  },
+  "concept": {
+   "c": [
+    "the concept of",
+    "a basic concept"
+   ],
+   "e": [
+    "The concept of sharing is changing.",
+    "共享的概念正在改变。"
+   ]
+  },
+  "notion": {
+   "c": [
+    "the notion of",
+    "reject a notion"
+   ],
+   "e": [
+    "The notion of success varies.",
+    "成功的概念因人而异。"
+   ]
+  },
+  "thought": {
+   "c": [
+    "a thought",
+    "on second thought",
+    "deep in thought"
+   ],
+   "e": [
+    "She was deep in thought.",
+    "她陷入沉思。"
+   ]
+  },
+  "consider": {
+   "c": [
+    "consider doing",
+    "consider sth as",
+    "consider carefully"
+   ],
+   "e": [
+    "We should consider the long-term effect.",
+    "我们应考虑长期影响。"
+   ]
+  },
+  "believe": {
+   "c": [
+    "believe in",
+    "believe that",
+    "firmly believe"
+   ],
+   "e": [
+    "I believe that effort pays off.",
+    "我相信努力会有回报。"
+   ]
+  },
+  "doubt": {
+   "c": [
+    "no doubt",
+    "doubt whether",
+    "without doubt"
+   ],
+   "e": [
+    "There is no doubt that education matters.",
+    "教育的重要性毋庸置疑。"
+   ]
+  },
+  "assume": {
+   "c": [
+    "assume that",
+    "assume responsibility"
+   ],
+   "e": [
+    "We assume that prices will rise.",
+    "我们假设价格会涨。"
+   ]
+  },
+  "conclude": {
+   "c": [
+    "conclude that",
+    "conclude with",
+    "to conclude"
+   ],
+   "e": [
+    "The report concluded that reforms worked.",
+    "报告得出结论改革有效。"
+   ]
+  },
+  "conclusion": {
+   "c": [
+    "in conclusion",
+    "draw a conclusion",
+    "reach a conclusion"
+   ],
+   "e": [
+    "In conclusion, technology changes life.",
+    "总之，科技改变生活。"
+   ]
+  },
+  "suggest": {
+   "c": [
+    "suggest doing",
+    "suggest that",
+    "suggest a plan"
+   ],
+   "e": [
+    "The data suggest a clear trend.",
+    "数据显示了明显趋势。"
+   ]
+  },
+  "propose": {
+   "c": [
+    "propose a plan",
+    "propose that",
+    "propose to"
+   ],
+   "e": [
+    "They proposed a new solution.",
+    "他们提出了新方案。"
+   ]
+  },
+  "recommend": {
+   "c": [
+    "recommend sth to sb",
+    "highly recommend",
+    "recommend doing"
+   ],
+   "e": [
+    "I recommend this book to beginners.",
+    "我向初学者推荐这本书。"
+   ]
+  },
+  "emphasize": {
+   "c": [
+    "emphasize the importance",
+    "emphasize that"
+   ],
+   "e": [
+    "The report emphasizes the need for action.",
+    "报告强调行动的必要。"
+   ]
+  },
+  "illustrate": {
+   "c": [
+    "illustrate with",
+    "illustrate the point",
+    "as illustrated"
+   ],
+   "e": [
+    "The chart illustrates the trend.",
+    "图表说明了趋势。"
+   ]
+  },
+  "demonstrate": {
+   "c": [
+    "demonstrate that",
+    "demonstrate skills",
+    "demonstrate against"
+   ],
+   "e": [
+    "The results demonstrate the value of exercise.",
+    "结果证明了运动的价值。"
+   ]
+  },
+  "indicate": {
+   "c": [
+    "indicate that",
+    "indicate a trend",
+    "clearly indicate"
+   ],
+   "e": [
+    "The survey indicates a change in attitude.",
+    "调查显示态度在变化。"
+   ]
+  },
+  "imply": {
+   "c": [
+    "imply that",
+    "strongly imply"
+   ],
+   "e": [
+    "Silence does not imply agreement.",
+    "沉默不代表同意。"
+   ]
+  },
+  "refer": {
+   "c": [
+    "refer to",
+    "refer to as",
+    "refer back"
+   ],
+   "e": [
+    "The term refers to a traditional craft.",
+    "这个词指一种传统工艺。"
+   ]
+  },
+  "mention": {
+   "c": [
+    "mention that",
+    "as mentioned",
+    "not to mention"
+   ],
+   "e": [
+    "She mentioned the plan briefly.",
+    "她简要提到这个计划。"
+   ]
+  },
+  "remark": {
+   "c": [
+    "remark on",
+    "make a remark",
+    "a polite remark"
+   ],
+   "e": [
+    "He remarked on the rapid change.",
+    "他谈到变化之快。"
+   ]
+  },
+  "comment": {
+   "c": [
+    "comment on",
+    "no comment",
+    "make a comment"
+   ],
+   "e": [
+    "Many people commented on the policy.",
+    "许多人对政策发表评论。"
+   ]
+  },
+  "respond": {
+   "c": [
+    "respond to",
+    "respond quickly",
+    "respond with"
+   ],
+   "e": [
+    "The government responded to public concern.",
+    "政府回应公众关切。"
+   ]
+  },
+  "response": {
+   "c": [
+    "in response to",
+    "a quick response",
+    "response to"
+   ],
+   "e": [
+    "In response to demand, more courses were added.",
+    "应需求增加了课程。"
+   ]
+  },
+  "reply": {
+   "c": [
+    "reply to",
+    "in reply",
+    "a quick reply"
+   ],
+   "e": [
+    "He replied to the letter at once.",
+    "他立刻回信。"
+   ]
+  },
+  "react": {
+   "c": [
+    "react to",
+    "react strongly",
+    "react against"
+   ],
+   "e": [
+    "People reacted differently to the news.",
+    "人们对这条新闻反应不一。"
+   ]
+  },
+  "reaction": {
+   "c": [
+    "a reaction to",
+    "cause a reaction",
+    "mixed reactions"
+   ],
+   "e": [
+    "The plan drew mixed reactions.",
+    "该计划引起不同反响。"
+   ]
+  }
+ }
+}

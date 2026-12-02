@@ -11,12 +11,14 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 import threading
 from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent.parent / "assets" / "dict.db"
+PHRASE_PATH = Path(__file__).resolve().parent.parent / "assets" / "collocations.json"
 
 # 考试标签 → 中文
 TAG_LABEL = {
@@ -184,6 +186,44 @@ def _tag_labels(raw: str) -> list[str]:
     return labels
 
 
+# ------------------------------------------------------------
+# 预置搭配库
+# ------------------------------------------------------------
+# 词典本身没有搭配，这部分是按四六级翻译话题人工编写的（452 个常用词），
+# 随仓库分发，不必调模型。命不中的词再走"按需生成 + 缓存"。
+
+_phrase_cache: dict | None = None
+
+
+def load_phrases() -> dict:
+    global _phrase_cache
+    if _phrase_cache is None:
+        try:
+            data = json.loads(PHRASE_PATH.read_text(encoding="utf-8"))
+            words = data.get("words") if isinstance(data, dict) else None
+            _phrase_cache = words if isinstance(words, dict) else {}
+        except (OSError, ValueError):
+            _phrase_cache = {}
+    return _phrase_cache
+
+
+def phrases_for(*keys: str) -> dict | None:
+    table = load_phrases()
+    for k in keys:
+        if not k:
+            continue
+        hit = table.get(k.strip().lower())
+        if hit:
+            return hit
+    return None
+
+
+def phrase_stats() -> dict:
+    table = load_phrases()
+    total = sum(len(v.get("c") or []) for v in table.values())
+    return {"phrase_words": len(table), "phrase_items": total}
+
+
 def _parse_definition(raw: str) -> list[str]:
     """英文释义，取自 WordNet，最多两条。
 
@@ -238,6 +278,15 @@ def lookup_en(word: str) -> dict | None:
     if phonetic and not phonetic.startswith("/"):
         phonetic = f"/{phonetic}/"
 
+    # 预置搭配库里有就直接带上，这句查词就完整了
+    ph = phrases_for(matched, key)
+    collocations = [c for c in (ph.get("c") or []) if c] if ph else []
+    examples = []
+    if ph:
+        ex = ph.get("e") or []
+        if len(ex) >= 2:
+            examples = [{"en": ex[0], "zh": ex[1]}]
+
     return {
         "query": word.strip(),
         "direction": "en2zh",
@@ -245,8 +294,8 @@ def lookup_en(word: str) -> dict | None:
         "phonetic": phonetic,
         "definition": _parse_definition(row["definition"] or ""),
         "entries": entries,
-        "examples": [],
-        "collocations": [],
+        "examples": examples,
+        "collocations": collocations,
         "confusables": [],
         "exam_tip": "",
         "tags": _tag_labels(row["tag"] or ""),

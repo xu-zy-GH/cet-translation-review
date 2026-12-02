@@ -81,7 +81,7 @@ def health():
                 "chat": llm.MODEL_CHAT,
             },
             "issue_types": prompts.ISSUE_TYPES,
-            "dict": {**lexicon.stats(), **lexicon.enrich_stats()},
+            "dict": {**lexicon.stats(), **lexicon.enrich_stats(), **lexicon.phrase_stats()},
             "levels": {
                 k: {"name": v["name"], "source_len": v["source_len"]}
                 for k, v in prompts.LEVEL_META.items()
@@ -574,7 +574,8 @@ def lookup():
         if not has_cjk:
             hit = lexicon.lookup_en(query)
             if hit:
-                hit["can_enrich"] = True
+                # 预置搭配库命中就不必再调模型了
+                hit["can_enrich"] = not bool(hit.get("collocations"))
                 return jsonify(hit)
         else:
             cands = lexicon.lookup_zh(query)
