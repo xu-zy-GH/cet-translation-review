@@ -288,6 +288,13 @@ SUMMARY_USER = """以下是该学生最近 {count} 次翻译练习的批改记�
   ],
   "action_plan": ["下一步具体做什么 1", "2", "3"]
 }}
+
+篇幅控制（很重要，写多了会超出输出上限导致内容残缺）：
+- weak_points 最多 8 条
+- grammar_checklist 最多 6 条
+- phrases 最多 15 条
+- action_plan 3-5 条
+- detail 和 fix 各不超过 40 字，explain 不超过 30 字
 """
 
 
@@ -332,18 +339,20 @@ def build_chat_messages(level: str, context: dict, history: list, question: str)
 
 
 def build_summary_messages(records: list):
-    """构造多轮汇总请求的消息列表。"""
+    """构造多轮汇总请求的消息列表。
+
+    只放"找共性"需要的东西：问题原话和当次词组。
+    完整译文和总评对归类没有额外价值，却占了七成输入 —— 输入一长，
+    模型的推理预算就被挤掉，正文反而生不出来。
+    """
     lines = []
     for i, r in enumerate(records, 1):
-        issues = r.get("issue_titles") or []
-        phrases = r.get("phrases") or []
+        issues = [x for x in (r.get("issue_titles") or []) if x]
+        phrases = [x for x in (r.get("phrases") or []) if x]
         lines.append(
-            f"### 第 {i} 次（{r.get('level_name', '')}，得分 {r.get('score', '-')}/15）\n"
-            f"题目：{(r.get('source') or '')[:120]}\n"
-            f"译文：{(r.get('translation') or '')[:400]}\n"
-            f"批改指出的问题：{'；'.join(issues) if issues else '无'}\n"
-            f"当次词组：{'；'.join(phrases) if phrases else '无'}\n"
-            f"总评：{r.get('overall', '')}"
+            f"### 第 {i} 次（{r.get('level_name', '')}，{r.get('score', '-')}/15）\n"
+            f"问题：{'；'.join(issues[:8]) if issues else '无'}\n"
+            f"词组：{'；'.join(phrases[:10]) if phrases else '无'}"
         )
     return [
         {"role": "system", "content": SUMMARY_SYSTEM},

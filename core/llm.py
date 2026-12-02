@@ -261,11 +261,20 @@ def collect_text(
     choices = data.get("choices") or []
     if not choices:
         raise LLMError("模型没有返回内容，请重试。")
-    content = (choices[0].get("message") or {}).get("content") or ""
+    choice = choices[0]
+    message = choice.get("message") or {}
+    content = message.get("content") or ""
+
+    # 先看截断：正文可能有内容但只有一半，再往下走会报一个看不懂的解析错误
+    if choice.get("finish_reason") == "length":
+        if not content.strip():
+            raise LLMError(
+                "模型把额度全用在内部推理上了，正文没写出来。"
+                "已调高上限，如果仍然出现，请把记录数减少一些再试。"
+            )
+        raise LLMError("输出被截断（内容不完整），请重试或减少记录数。")
+
     if not content.strip():
-        reason = choices[0].get("finish_reason")
-        if reason == "length":
-            raise LLMError("模型输出被截断，请缩短译文或重试。")
         raise LLMError("模型返回为空，请重试。")
     return content
 

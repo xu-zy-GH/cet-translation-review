@@ -668,14 +668,17 @@ def summary():
         return _fail("还没有可汇总的练习记录")
 
     records = []
-    for s in sessions[-30:]:
+    # 12 轮足够看出重复出现的问题。取太多会让输入膨胀，
+    # 模型的推理预算被挤掉，正文反而写不出来。
+    for s in sessions[-12:]:
         rv = s.get("review") or {}
-        titles, phrases = [], []
+        titles = []
         for seg in rv.get("segments") or []:
             for issue in seg.get("issues") or []:
                 p = issue.get("problem")
                 if p:
                     titles.append(p)
+        phrases = []
         for ph in rv.get("phrases") or []:
             if isinstance(ph, dict) and ph.get("en"):
                 phrases.append(f"{ph.get('cn', '')}={ph.get('en')}")
@@ -683,11 +686,8 @@ def summary():
             {
                 "level_name": s.get("level_name", ""),
                 "score": (rv.get("score") or {}).get("raw"),
-                "source": s.get("source", ""),
-                "translation": s.get("translation", ""),
                 "issue_titles": titles,
                 "phrases": phrases,
-                "overall": rv.get("overall", ""),
             }
         )
 
@@ -696,8 +696,11 @@ def summary():
             prompts.build_summary_messages(records),
             model=llm.MODEL_REVIEW,
             json_mode=True,
-            effort=llm.REVIEW_EFFORT,
-            max_tokens=8000,
+            # 汇总不需要深度推理，low 能省近一半时间，正文还更完整
+            effort="low",
+            # 这个模型先花大把 token 在内部推理上，给 8000 会被推理吃光、
+            # 正文一个字不剩（finish_reason=length, content 为空）
+            max_tokens=24000,
         )
         result = llm.extract_json(raw)
     except llm.LLMError as exc:

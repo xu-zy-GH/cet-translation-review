@@ -1264,8 +1264,15 @@ async function runSummary() {
   const body = $('summary-body');
   body.innerHTML = `<div class="empty-state" style="height:auto;padding:40px 10px">
     <p class="empty-title">正在归纳…</p>
-    <p class="empty-sub">把最近几轮的批注合并同类项，需要一点时间</p>
+    <p class="empty-sub" id="sum-timer">把最近几轮的批注合并同类项</p>
   </div>`;
+
+  // 这一步要十几二十秒，给个走动的秒数，免得看起来像卡住
+  let sec = 0;
+  const timer = setInterval(() => {
+    const el = $('sum-timer');
+    if (el) el.textContent = `把最近几轮的批注合并同类项 · 已用 ${++sec} 秒`;
+  }, 1000);
 
   try {
     const res = await fetch('/api/summary', {
@@ -1283,6 +1290,8 @@ async function runSummary() {
       <p class="empty-sub">${esc(err.message || '')}</p>
       <button type="button" class="btn-primary btn-sm" onclick="location.reload()">重试</button>
     </div>`;
+  } finally {
+    clearInterval(timer);
   }
 }
 
