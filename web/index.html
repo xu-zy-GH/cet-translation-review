@@ -116,11 +116,17 @@
         </div>
       </header>
 
-      <textarea id="translation" class="paper-input" spellcheck="false"
-                placeholder="Write your translation here…"></textarea>
+      <!-- 拼写检查靠叠一层镜像文本画波浪线：textarea 的文字透明，
+           真正显示的是下面这层 mirror，两者字体度量必须一致 -->
+      <div class="editor-shell" id="editor-shell">
+        <div class="editor-mirror" id="editor-mirror" aria-hidden="true"></div>
+        <textarea id="translation" class="paper-input" spellcheck="false"
+                  placeholder="Write your translation here…"></textarea>
+      </div>
 
       <footer class="card-foot">
         <span class="meta"><b id="word-count">0</b> words</span>
+        <span class="spell-hint" id="spell-hint"></span>
         <button type="button" class="btn-primary" id="btn-review">
           <span class="btn-label">开始批改</span>
           <span class="btn-spinner" aria-hidden="true"></span>
@@ -250,6 +256,19 @@
           <button type="button" class="btn-primary btn-sm" id="btn-save-key">保存</button>
         </div>
         <p class="setting-status" id="key-status"></p>
+      </section>
+
+      <section class="setting-block">
+        <h4>拼写检查</h4>
+        <label class="switch-row">
+          <input type="checkbox" id="spell-toggle" checked>
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span class="switch-label">
+            在译文中用红色波浪线标出疑似拼错的词
+            <em>基于本地词库，不联网；专有名词和缩写会自动放过</em>
+          </span>
+        </label>
+        <p class="setting-status" id="spell-status"></p>
       </section>
 
       <section class="setting-block">

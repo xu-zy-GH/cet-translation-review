@@ -34,6 +34,9 @@ const state = {
   session: null,
   chatting: false,
   busy: false,
+  spellIssues: [],
+  spellOn: true,
+  preview: { score: null, segments: [] },
 };
 
 /* ============================================================
@@ -229,6 +232,136 @@ function updateWordCount() {
   const text = $('translation').value.trim();
   const n = text ? text.split(/\s+/).filter(Boolean).length : 0;
   $('word-count').textContent = n;
+}
+
+/* ============================================================
+   拼写检查
+   ============================================================
+   textarea 画不了波浪线，所以叠一层同字体的 mirror：
+   mirror 显示文字（含红波浪线），textarea 负责输入（文字透明）。
+   两者 padding / 字体 / 行高必须一致，否则线条会错位。 */
+
+const SPELL_KEY = 'yiping.spell.v1';
+let spellTimer = null;
+let spellSeq = 0;
+
+function spellOn() {
+  const el = $('spell-toggle');
+  return el ? el.checked : state.spellOn;
+}
+
+function buildMirrorHTML(text, issues) {
+  if (!text) return '';
+  const list = issues || [];
+  if (!list.length) return esc(text);
+
+  const sorted = [...list].sort((a, b) => a.start - b.start);
+  let out = '';
+  let cur = 0;
+  for (const it of sorted) {
+    if (it.start < cur || it.start >= text.length) continue;
+    const end = Math.min(it.end, text.length);
+    out += esc(text.slice(cur, it.start));
+    out += `<span class="sp-err">${esc(text.slice(it.start, end))}</span>`;
+    cur = end;
+  }
+  out += esc(text.slice(cur));
+  return out;
+}
+
+function syncMirror() {
+  const input = $('translation');
+  const mirror = $('editor-mirror');
+  if (!input || !mirror) return;
+
+  // textarea 出滚动条时内容区会窄一截，镜像层补上同样的宽度，
+  // 否则换行位置不同，波浪线整体错位
+  const sbw = Math.max(0, input.offsetWidth - input.clientWidth);
+  mirror.style.paddingRight = (16 + sbw) + 'px';
+
+  mirror.innerHTML = buildMirrorHTML(input.value, state.spellIssues || []);
+  syncMirrorScroll();
+}
+
+function syncMirrorScroll() {
+  const input = $('translation');
+  const mirror = $('editor-mirror');
+  if (!input || !mirror) return;
+  mirror.scrollTop = input.scrollTop;
+  mirror.scrollLeft = input.scrollLeft;
+}
+
+function scheduleSpell() {
+  clearTimeout(spellTimer);
+  // 文本一变，旧位置就失效了，先撤掉再重检，免得标到别的词上
+  state.spellIssues = [];
+  syncMirror();
+  updateSpellHint(0);
+  if (!spellOn()) return;
+  spellTimer = setTimeout(runSpell, 450);
+}
+
+async function runSpell() {
+  const input = $('translation');
+  if (!input) return;
+  const text = input.value;
+
+  if (!spellOn() || text.trim().length < 3) {
+    state.spellIssues = [];
+    syncMirror();
+    updateSpellHint(0);
+    return;
+  }
+
+  const seq = ++spellSeq;
+  try {
+    const res = await fetch('/api/spell', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    if (seq !== spellSeq) return;
+    const data = await res.json();
+    if (!res.ok) return;
+    if ($('translation').value !== text) return;  // 期间又改了，丢弃这次结果
+    state.spellIssues = data.issues || [];
+    syncMirror();
+    updateSpellHint(state.spellIssues.length);
+  } catch (_) {
+    /* 后端不可用时静默失败，不打断输入 */
+  }
+}
+
+function updateSpellHint(n) {
+  const hint = $('spell-hint');
+  if (!hint) return;
+  if (!n || !spellOn()) {
+    hint.classList.remove('on');
+    hint.textContent = '';
+    return;
+  }
+  const words = (state.spellIssues || []).slice(0, 3).map((i) => i.word);
+  const more = n > words.length ? ' 等' : '';
+  hint.textContent = `⚠ ${n} 处拼写可疑：${words.join('、')}${more}`;
+  hint.classList.add('on');
+}
+
+function applySpellToggle(on) {
+  state.spellOn = on;
+  try { localStorage.setItem(SPELL_KEY, on ? '1' : '0'); } catch (_) {}
+  const status = $('spell-status');
+  if (status) {
+    status.textContent = on
+      ? '已开启。基于本地 2.2 万词词库，输入时实时检查'
+      : '已关闭';
+  }
+  if (on) {
+    scheduleSpell();
+  } else {
+    state.spellIssues = [];
+    syncMirror();
+    updateSpellHint(0);
+  }
 }
 
 const DRAFT_KEY = 'yiping.draft.v1';
@@ -1353,6 +1486,9 @@ function bindEvents() {
   $('font-smaller').addEventListener('click', () => stepSize(-1));
   $('font-bigger').addEventListener('click', () => stepSize(1));
 
+  // 拼写检查开关
+  $('spell-toggle').addEventListener('change', (e) => applySpellToggle(e.target.checked));
+
   // 图片
   const zone = $('dropzone');
   const fileInput = $('file-input');
@@ -1410,7 +1546,10 @@ function bindEvents() {
   $('translation').addEventListener('input', () => {
     updateWordCount();
     saveDraft();
+    syncMirror();
+    scheduleSpell();
   });
+  $('translation').addEventListener('scroll', syncMirrorScroll);
   $('btn-clear-source').addEventListener('click', () => {
     $('source-text').value = '';
     updateSourceCount();
@@ -1573,6 +1712,20 @@ async function init() {
   restoreDraft();
   updateSourceCount();
   updateWordCount();
+
+  // 拼写检查：恢复开关状态，并把当前译文铺到镜像层上
+  try {
+    const saved = localStorage.getItem(SPELL_KEY);
+    const on = saved === null ? true : saved === '1';
+    $('spell-toggle').checked = on;
+    state.spellOn = on;
+    const st = $('spell-status');
+    if (st) st.textContent = on ? '已开启。基于本地 2.2 万词词库，输入时实时检查' : '已关闭';
+  } catch (_) { /* 忽略 */ }
+  syncMirror();
+  if (spellOn() && $('translation').value.trim()) runSpell();
+
+  window.addEventListener('resize', syncMirror);
 
   // 恢复上次的折叠与尺寸
   restoreLayout();

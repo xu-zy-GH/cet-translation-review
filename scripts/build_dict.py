@@ -40,8 +40,28 @@ CREATE TABLE IF NOT EXISTS dict (
     bnc         INTEGER,
     frq         INTEGER,
     exchange    TEXT
-)
+);
+
+-- 词形 → 原形。拼写检查要知道 has 是 have、went 是 go，
+-- 这些不规则变形没法靠加 s/ed/ing 推出来。
+CREATE TABLE IF NOT EXISTS forms (
+    form TEXT PRIMARY KEY,
+    base TEXT NOT NULL
+);
 """
+
+
+def parse_forms(exchange: str) -> list[str]:
+    """exchange 形如 'p:went/d:gone/i:going/3:goes'，取出变形词。"""
+    out = []
+    for part in (exchange or "").split("/"):
+        if ":" not in part:
+            continue
+        _, form = part.split(":", 1)
+        form = form.strip().lower()
+        if form and form.isascii() and form.isalpha():
+            out.append(form)
+    return out
 
 
 def keep(row: dict) -> bool:
@@ -70,10 +90,13 @@ def main(src: str) -> None:
     cur = con.cursor()
     cur.execute("PRAGMA journal_mode=OFF")
     cur.execute("PRAGMA synchronous=OFF")
-    cur.execute("DROP TABLE IF EXISTS dict")
-    cur.execute(SCHEMA)
+    cur.executescript(
+        "DROP TABLE IF EXISTS dict; DROP TABLE IF EXISTS forms;"
+    )
+    cur.executescript(SCHEMA)
 
     batch = []
+    form_batch = []
     total = 0
     picked = 0
 
@@ -83,8 +106,10 @@ def main(src: str) -> None:
             word = (row.get("word") or "").strip()
             if not word or not keep(row):
                 continue
+            base = word.lower()
+            exchange = (row.get("exchange") or "").strip()
             batch.append((
-                word.lower(),
+                base,
                 (row.get("phonetic") or "").strip(),
                 (row.get("definition") or "").strip(),
                 (row.get("translation") or "").strip(),
@@ -94,14 +119,20 @@ def main(src: str) -> None:
                 (row.get("tag") or "").strip(),
                 int(row.get("bnc") or 0),
                 int(row.get("frq") or 0),
-                (row.get("exchange") or "").strip(),
+                exchange,
             ))
+            for form in parse_forms(exchange):
+                if form != base:
+                    form_batch.append((form, base))
             picked += 1
             if len(batch) >= 3000:
                 cur.executemany(
                     "INSERT OR IGNORE INTO dict VALUES (?,?,?,?,?,?,?,?,?,?,?)", batch
                 )
                 batch = []
+            if len(form_batch) >= 3000:
+                cur.executemany("INSERT OR IGNORE INTO forms VALUES (?,?)", form_batch)
+                form_batch = []
             if total % 100000 == 0:
                 print(f"  已扫描 {total} 行…", flush=True)
 
@@ -109,17 +140,21 @@ def main(src: str) -> None:
         cur.executemany(
             "INSERT OR IGNORE INTO dict VALUES (?,?,?,?,?,?,?,?,?,?,?)", batch
         )
+    if form_batch:
+        cur.executemany("INSERT OR IGNORE INTO forms VALUES (?,?)", form_batch)
 
     con.commit()
     cur.execute("CREATE INDEX IF NOT EXISTS idx_word ON dict(word)")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_form ON forms(form)")
     con.commit()
     count = cur.execute("SELECT COUNT(*) FROM dict").fetchone()[0]
+    nforms = cur.execute("SELECT COUNT(*) FROM forms").fetchone()[0]
     con.commit()
     cur.execute("VACUUM")
     con.close()
 
     size = OUT.stat().st_size / 1024 / 1024
-    print(f"\n扫描 {total} 行 → 收录 {count} 词")
+    print(f"\n扫描 {total} 行 → 收录 {count} 词、{nforms} 条词形")
     print(f"输出 {OUT}  ({size:.1f} MB)")
 
 

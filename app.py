@@ -541,6 +541,30 @@ def _fix_direction(result: dict, query: str) -> dict:
     return result
 
 
+@app.post("/api/spell")
+def spell():
+    """拼写检查。纯本地词库比对，不调模型。"""
+    data = request.get_json(silent=True) or {}
+    text = data.get("text") or ""
+    if not text.strip():
+        return jsonify({"issues": []})
+    if len(text) > 20000:
+        text = text[:20000]
+
+    issues = lexicon.check_spelling(text)
+    return jsonify({
+        "issues": [
+            {
+                "word": i["word"],
+                "start": i["start"],
+                "end": i["end"],
+                "suggestions": i["suggestions"],
+            }
+            for i in issues
+        ]
+    })
+
+
 @app.post("/api/lookup")
 def lookup():
     """查词。先走本地词典（毫秒级），未命中或用户要求详解时才调模型。

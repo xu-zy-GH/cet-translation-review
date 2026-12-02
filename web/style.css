@@ -1028,7 +1028,7 @@ body {
   align-items: center;
   gap: 12px;
   margin: 13px 16px 0;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border: 1px dashed var(--rule-2);
   border-radius: var(--radius-md);
   background: var(--paper-sunk);
@@ -1083,13 +1083,12 @@ body {
 }
 
 /* 文本域 */
-.plain-input,
-.paper-input {
+.plain-input {
   flex: 1;
   /* 下限压到 44px：卡片被拖矮时先牺牲输入区，标题栏和底部按钮必须完整露出 */
   min-height: 44px;
   margin: 12px 16px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   background: var(--paper-sunk);
@@ -1101,25 +1100,174 @@ body {
   transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
 }
 
-.plain-input:focus,
-.paper-input:focus {
+.plain-input:focus {
   outline: none;
   border-color: var(--ink-4);
   background: var(--paper-lit);
 }
 
-.plain-input::placeholder,
+/* ============================================================
+   译文编辑器：textarea + 镜像层
+   ============================================================
+   textarea 没法给文字画波浪线，所以叠一层同字体的 mirror：
+   mirror 负责显示（含拼写波浪线），textarea 负责输入（文字透明、光标可见）。
+   两层的 padding / 字体 / 行高必须完全一致，否则线条会错位。
+   ------------------------------------------------------------ */
+
+.editor-shell {
+  position: relative;
+  flex: 1;
+  min-height: 44px;
+  margin: 12px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--paper-sunk);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.editor-shell:focus-within {
+  border-color: var(--ink-4);
+  background: var(--paper-lit);
+}
+
+.editor-mirror,
+.paper-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  tab-size: 4;
+}
+
+/* 显示层：文字正常，可疑词带红色波浪线 */
+.editor-mirror {
+  color: var(--ink);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 输入层：文字透明，只留光标；选区背景仍然可见 */
+.paper-input {
+  color: transparent;
+  caret-color: var(--ink);
+  background: transparent;
+  resize: none;
+  overflow-y: auto;
+  z-index: 2;
+}
+
+.paper-input::selection {
+  background: color-mix(in srgb, var(--red) 18%, transparent);
+}
+
 .paper-input::placeholder {
   color: var(--ink-4);
 }
 
-/* 译文区：默认 Times New Roman，字体由 CSS 变量控制 */
-.paper-input {
+/* 拼写错误：波浪线颜色与文字颜色分开设，文字本身是透明的 */
+.sp-err {
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 1.4px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+}
+
+/* 卡片底部的拼写提示 */
+.spell-hint {
+  display: none;
+  margin-right: auto;
+  padding-left: 4px;
+  font-size: var(--fs-xs);
+  color: var(--red);
+  cursor: default;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 42%;
+}
+
+.spell-hint.on { display: block; }
+
+/* ---------- 开关 ---------- */
+
+.switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.switch-row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch-ui {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 19px;
+  margin-top: 1px;
+  border-radius: 10px;
+  background: var(--rule-2);
+  transition: background var(--dur-fast) ease;
+}
+
+.switch-ui::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(36, 31, 26, 0.25);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.switch-row input:checked + .switch-ui { background: var(--red); }
+.switch-row input:checked + .switch-ui::after { transform: translateX(15px); }
+.switch-row input:focus-visible + .switch-ui {
+  outline: 2px solid color-mix(in srgb, var(--red) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.switch-label {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.switch-label em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+/* 译文区：默认 Times New Roman，字体由 CSS 变量控制。
+   字体必须设在容器上，让镜像层和输入层继承同一套度量，否则波浪线会错位。 */
+.editor-shell {
   font-family: var(--editor-font);
   font-size: var(--editor-size);
   line-height: var(--editor-lh);
   letter-spacing: 0.005em;
-  padding: 14px 16px;
 }
 
 /* ============================================================

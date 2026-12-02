@@ -445,3 +445,180 @@ def enrich_stats() -> dict:
     except sqlite3.Error:
         n = 0
     return {"cached": n}
+
+
+# ------------------------------------------------------------
+# 拼写检查
+# ------------------------------------------------------------
+# 判断一个词"会不会拼错"要保守：宁可漏报，也不要满屏红波浪线。
+# 规则：
+#   1. 先查词条，再查词形变化表（has→have、went→go 这类不规则变形）
+#   2. 再试常见派生后缀（-ly / -tion / -ness 等）能否还原到已知词
+#   3. 全大写（WHO、GDP）和句中首字母大写（Beijing）一律放过
+#   4. 只有 3 字母以上才检查
+
+WORD_RE = re.compile(r"[A-Za-z][A-Za-z'\-]*")
+
+# ECDICT 的 exchange 只记了一个过去式（be 只有 was，没有 were/are），
+# 这类基础功能词直接放行，不参与拼写判断。
+ALWAYS_OK = {
+    "am", "is", "are", "was", "were", "be", "been", "being",
+    "have", "has", "had", "having",
+    "do", "does", "did", "done", "doing",
+    "will", "would", "shall", "should", "can", "could", "may", "might", "must",
+    "the", "and", "but", "not", "you", "her", "his", "its", "our", "their",
+    "this", "that", "these", "those", "there", "what", "which", "when", "where",
+}
+
+SUFFIXES = (
+    "s", "es", "ed", "ing", "ly", "er", "est", "ness", "ment", "tion", "sion",
+    "al", "ial", "ive", "ative", "able", "ible", "ful", "less", "ous", "ious",
+    "ity", "ies", "ied", "ying", "ance", "ence", "ant", "ent", "ism", "ist",
+)
+
+
+def _exists(word: str) -> bool:
+    try:
+        con = _conn()
+        if con.execute("SELECT 1 FROM dict WHERE word=?", (word,)).fetchone():
+            return True
+        return bool(con.execute("SELECT 1 FROM forms WHERE form=?", (word,)).fetchone())
+    except sqlite3.Error:
+        return False
+
+
+def _base_of(word: str) -> str | None:
+    """词形变化表里的原形，没有则 None。"""
+    try:
+        row = _conn().execute("SELECT base FROM forms WHERE form=?", (word,)).fetchone()
+        return row["base"] if row else None
+    except sqlite3.Error:
+        return None
+
+
+def _strip_suffix(word: str) -> list[str]:
+    out = []
+    for suf in SUFFIXES:
+        if not word.endswith(suf) or len(word) - len(suf) < 3:
+            continue
+        stem = word[: -len(suf)]
+        out.append(stem)
+        out.append(stem + "e")          # making → make
+        if len(stem) > 2 and stem[-1] == stem[-2]:
+            out.append(stem[:-1])       # running → run
+        if stem.endswith("i"):
+            out.append(stem[:-1] + "y")  # happily → happy
+    return out
+
+
+def is_known(word: str) -> bool:
+    w = word.lower().strip("'-")
+    if not w:
+        return True
+    if w in ALWAYS_OK:
+        return True
+    if _exists(w):
+        return True
+    base = _base_of(w)
+    if base and _exists(base):
+        return True
+    return any(_exists(c) for c in _strip_suffix(w))
+
+
+def _edit_distance(a: str, b: str, cap: int = 3) -> int:
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        best = i
+        for j, cb in enumerate(b, 1):
+            cost = 0 if ca == cb else 1
+            val = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+            cur.append(val)
+            best = min(best, val)
+        if best > cap:
+            return cap + 1
+        prev = cur
+    return prev[-1]
+
+
+def suggest_spelling(word: str, limit: int = 3) -> list[str]:
+    """给拼错的词找候选：先按前缀捞，再算编辑距离。"""
+    w = word.lower()
+    if len(w) < 3:
+        return []
+    try:
+        con = _conn()
+        cands = []
+        for prefix_len in (3, 2):
+            if len(w) <= prefix_len:
+                continue
+            rows = con.execute(
+                "SELECT word FROM dict WHERE word LIKE ? LIMIT 40",
+                (w[:prefix_len] + "%",),
+            ).fetchall()
+            cands.extend(r["word"] for r in rows)
+            if len(cands) >= 20:
+                break
+    except sqlite3.Error:
+        return []
+
+    scored = []
+    for c in set(cands):
+        d = _edit_distance(w, c)
+        if d <= 2:
+            scored.append((d, c))
+    scored.sort(key=lambda x: (x[0], abs(len(x[1]) - len(w)), x[1]))
+    return [c for _, c in scored[:limit]]
+
+
+def check_spelling(text: str) -> list[dict]:
+    """返回拼写存疑的词及其位置。"""
+    if not text:
+        return []
+
+    issues = []
+    seen = {}
+
+    for m in WORD_RE.finditer(text):
+        raw = m.group()
+        word = raw.strip("'-")
+        if not word or len(word) < 3:
+            continue
+
+        # 全大写：多半是缩写（WHO / GDP / UNESCO）
+        if word.isupper() and len(word) <= 6:
+            continue
+
+        lower = word.lower()
+
+        # 句中首字母大写：当专有名词放过；句首的仍要检查，
+        # 但只有能给出修改建议时才报（Confucius 这类查不到近似词的就放过）
+        if word[0].isupper() and not word.isupper():
+            before = text[: m.start()].rstrip()
+            at_sentence_start = (not before) or before[-1] in ".!?;:\"\n"
+            if not at_sentence_start:
+                continue
+            if not suggest_spelling(lower):
+                continue
+
+        if is_known(lower):
+            continue
+
+        if lower in seen:
+            seen[lower]["count"] += 1
+            continue
+
+        item = {
+            "word": raw,
+            "lower": lower,
+            "start": m.start(),
+            "end": m.end(),
+            "suggestions": suggest_spelling(lower),
+            "count": 1,
+        }
+        seen[lower] = item
+        issues.append(item)
+
+    return issues
