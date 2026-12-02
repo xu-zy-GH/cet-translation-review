@@ -37,8 +37,8 @@
 ### 2. 装依赖
 
 ```bash
-git clone https://github.com/<your-name>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/xu-zy-GH/cet-translation-review.git
+cd cet-translation-review
 
 python -m venv .venv
 # Windows
