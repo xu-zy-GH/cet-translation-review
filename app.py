@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import queue
+import re
 import sys
 import threading
 import time
@@ -20,7 +21,7 @@ from pathlib import Path
 from flask import Flask, Response, jsonify, request, send_from_directory
 import requests
 
-from core import llm, prompts, store
+from core import lexicon, llm, prompts, store
 
 ROOT = Path(__file__).resolve().parent
 WEB_DIR = ROOT / "web"
@@ -80,6 +81,7 @@ def health():
                 "chat": llm.MODEL_CHAT,
             },
             "issue_types": prompts.ISSUE_TYPES,
+            "dict": {**lexicon.stats(), **lexicon.enrich_stats()},
             "levels": {
                 k: {"name": v["name"], "source_len": v["source_len"]}
                 for k, v in prompts.LEVEL_META.items()
@@ -146,6 +148,104 @@ def _sse(payload: dict) -> str:
     return f"data: {json.dumps(payload, ensure_ascii=False)}\n\n"
 
 
+# ------------------------------------------------------------
+# 流式 JSON 增量提取
+# ------------------------------------------------------------
+
+def _scan_object(buf: str, start: int):
+    """从 start（指向 '{'）起扫描，返回配对 '}' 的下标；未闭合返回 None。
+
+    需要逐字符处理字符串与转义，否则译文里的引号会把括号计数带歪。
+    """
+    depth = 0
+    in_str = False
+    esc = False
+    for j in range(start, len(buf)):
+        ch = buf[j]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return j
+    return None
+
+
+def _completed_segments(buf: str) -> list[dict]:
+    """从还没写完的 JSON 里，取出 segments 数组中已完整闭合的对象。"""
+    m = re.search(r'"segments"\s*:\s*\[', buf)
+    if not m:
+        return []
+    out = []
+    i = m.end()
+    n = len(buf)
+    while i < n:
+        while i < n and buf[i] in " \r\n\t,":
+            i += 1
+        if i >= n or buf[i] == "]":
+            break
+        if buf[i] != "{":
+            i += 1
+            continue
+        end = _scan_object(buf, i)
+        if end is None:
+            break
+        try:
+            obj = json.loads(buf[i:end + 1])
+            if isinstance(obj, dict):
+                out.append(obj)
+        except json.JSONDecodeError:
+            pass
+        i = end + 1
+    return out
+
+
+def _completed_score(buf: str) -> dict | None:
+    m = re.search(r'"score"\s*:\s*\{', buf)
+    if not m:
+        return None
+    start = m.end() - 1
+    end = _scan_object(buf, start)
+    if end is None:
+        return None
+    try:
+        obj = json.loads(buf[start:end + 1])
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        return None
+
+
+def _clean_one_segment(seg, translation: str) -> dict | None:
+    quote = (seg.get("quote") or "").strip()
+    issues = [i for i in (seg.get("issues") or []) if isinstance(i, dict)]
+    if not issues:
+        return None
+    return {
+        "quote": quote,
+        "located": bool(quote) and quote in translation,
+        "issues": [
+            {
+                "type": i.get("type") if i.get("type") in prompts.ISSUE_TYPES else "style",
+                "severity": i.get("severity") if i.get("severity") in ("high", "medium", "low") else "medium",
+                "problem": i.get("problem") or "",
+                "suggestion": i.get("suggestion") or "",
+                "explanation": i.get("explanation") or "",
+            }
+            for i in issues
+        ],
+    }
+
+
 @app.post("/api/review")
 def review():
     data = request.get_json(silent=True) or {}
@@ -161,22 +261,46 @@ def review():
         return _fail("译文过长，超出本题合理范围")
 
     messages = prompts.build_review_messages(level, source, translation)
-    result_q: queue.Queue = queue.Queue()
+    events: queue.Queue = queue.Queue()
 
     def worker():
+        """流式接收，边收边把已闭合的批注丢进队列，让界面能提前显示。"""
+        buf = ""
+        sent_score = False
+        sent_segs = 0
         try:
-            raw = llm.collect_text(
+            for piece in llm.stream_text(
                 messages,
                 model=llm.MODEL_REVIEW,
                 json_mode=True,
                 effort=llm.REVIEW_EFFORT,
                 max_tokens=12000,
-            )
-            result_q.put(("ok", llm.extract_json(raw)))
+            ):
+                buf += piece
+
+                if not sent_score:
+                    sc = _completed_score(buf)
+                    if sc:
+                        events.put(("score", sc))
+                        sent_score = True
+
+                segs = _completed_segments(buf)
+                if len(segs) > sent_segs:
+                    fresh = []
+                    for raw_seg in segs[sent_segs:]:
+                        cleaned = _clean_one_segment(raw_seg, translation)
+                        if cleaned:
+                            fresh.append(cleaned)
+                    sent_segs = len(segs)
+                    if fresh:
+                        events.put(("segs", fresh))
+
+            full = llm.extract_json(buf)
+            events.put(("ok", full))
         except llm.LLMError as exc:
-            result_q.put(("err", str(exc)))
-        except Exception as exc:  # 兜底，避免线程静默死掉让前端一直转圈
-            result_q.put(("err", f"批改过程出错：{type(exc).__name__}"))
+            events.put(("err", str(exc)))
+        except Exception as exc:
+            events.put(("err", f"批改过程出错：{type(exc).__name__}"))
 
     thread = threading.Thread(target=worker, daemon=True)
     thread.start()
@@ -193,7 +317,7 @@ def review():
         tick = 0
         while True:
             try:
-                status, payload = result_q.get(timeout=1.0)
+                kind, payload = events.get(timeout=1.0)
             except queue.Empty:
                 tick += 1
                 if idx < len(stages) and tick >= stages[idx][0]:
@@ -201,14 +325,20 @@ def review():
                     idx += 1
                 else:
                     yield _sse({"tick": tick})
-                if tick > 600:  # 10 分钟兜底
+                if tick > 600:
                     yield _sse({"error": "批改超时，请重试"})
                     return
                 continue
 
-            if status == "err":
+            if kind == "err":
                 yield _sse({"error": payload})
                 return
+            if kind == "score":
+                yield _sse({"score": payload})
+                continue
+            if kind == "segs":
+                yield _sse({"segs": payload})
+                continue
 
             session = _persist_review(level, source, translation, payload)
             yield _sse({"result": session})
@@ -400,15 +530,73 @@ def drop_one(session_id: str):
 # 快速查词
 # ------------------------------------------------------------
 
+def _has_cjk(text: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in text)
+
+
+def _fix_direction(result: dict, query: str) -> dict:
+    """方向由输入决定，不能信模型自报的 direction。"""
+    if isinstance(result, dict):
+        result["direction"] = "zh2en" if _has_cjk(query) else "en2zh"
+    return result
+
+
 @app.post("/api/lookup")
 def lookup():
+    """查词。先走本地词典（毫秒级），未命中或用户要求详解时才调模型。
+
+    本地能覆盖的只是释义、音标、词性、考试标签这类"词典级"信息；
+    例句、搭配、考点仍然要模型给，所以本地结果会带 can_enrich 标记，
+    前端据此显示「补充例句和搭配」的入口。
+    """
     data = request.get_json(silent=True) or {}
     query = (data.get("query") or "").strip()
+    force_ai = bool(data.get("force_ai"))
+
     if not query:
         return _fail("请输入要查的词")
     if len(query) > 60:
         return _fail("一次只查一个词或词组，别超过 60 个字符")
 
+    # ---- 1. 已经生成过的完整词条：直接给，含例句和搭配 ----
+    if not force_ai:
+        cached = lexicon.get_enriched(query)
+        if cached:
+            cached = _fix_direction(cached, query)
+            cached["source"] = "cache"
+            cached["can_enrich"] = False
+            return jsonify(cached)
+
+    # ---- 2. 本地词典：只有释义，缺例句和搭配 ----
+    if not force_ai and lexicon.available():
+        has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in query)
+
+        if not has_cjk:
+            hit = lexicon.lookup_en(query)
+            if hit:
+                hit["can_enrich"] = True
+                return jsonify(hit)
+        else:
+            cands = lexicon.lookup_zh(query)
+            if cands:
+                return jsonify(
+                    {
+                        "query": query,
+                        "direction": "zh2en",
+                        "head": query,
+                        "phonetic": cands[0].get("phonetic", ""),
+                        "candidates": cands,
+                        "entries": [],
+                        "examples": [],
+                        "collocations": [],
+                        "confusables": [],
+                        "exam_tip": "",
+                        "source": "local",
+                        "can_enrich": True,
+                    }
+                )
+
+    # ---- 3. 在线模型 ----
     try:
         raw = llm.collect_text(
             prompts.build_lookup_messages(query),
@@ -418,7 +606,23 @@ def lookup():
         )
         result = llm.extract_json(raw)
     except llm.LLMError as exc:
+        # 模型不可用但本地有结果时，至少把词典内容给出去
+        if lexicon.available() and not force_ai:
+            has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in query)
+            fallback = None if has_cjk else lexicon.lookup_en(query)
+            if fallback:
+                fallback["can_enrich"] = False
+                fallback["note"] = "在线详解暂时不可用，以下是词典释义"
+                return jsonify(fallback)
         return _fail(str(exc), 502)
+
+    result["source"] = "ai"
+    result["can_enrich"] = False
+    _fix_direction(result, query)
+
+    # 存下来，下次查同一个词就是毫秒级
+    if result.get("entries") or result.get("examples"):
+        lexicon.save_enriched(query, result)
 
     return jsonify(result)
 

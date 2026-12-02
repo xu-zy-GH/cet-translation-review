@@ -275,6 +275,7 @@ async function runReview() {
 
   setBusy(true);
   setStage('正在通读译文…');
+  beginLiveReview();
 
   try {
     await sse('/api/review', {
@@ -282,8 +283,10 @@ async function runReview() {
       source,
       translation,
     }, (ev) => {
-      if (ev.stage) setStage(ev.stage);
       if (ev.error) throw new Error(ev.error);
+      if (ev.stage) setStage(ev.stage);
+      if (ev.score) applyLiveScore(ev.score);
+      if (ev.segs) applyLiveSegments(ev.segs);
       if (ev.result) {
         state.session = ev.result;
         renderResult(ev.result);
@@ -298,6 +301,50 @@ async function runReview() {
   } finally {
     setBusy(false);
   }
+}
+
+/* ---------- 批改过程中的实时渲染 ----------
+   模型是边想边写的，与其让用户干等 20 秒，不如把已经写完的批注先摆出来。
+   结构：先出分数印章，再一条条追加批注，最后整块替换成完整结果。 */
+
+function beginLiveReview() {
+  const content = $('review-content');
+  $('review-empty').hidden = true;
+  content.hidden = false;
+  content.innerHTML = `
+    <div class="result-body">
+      <div id="live-score"><p class="live-hint">正在判定分数…</p></div>
+      <div id="live-annotated"></div>
+      <div id="live-notes"></div>
+    </div>`;
+  content.scrollTop = 0;
+  state.preview = { score: null, segments: [] };
+}
+
+function _previewSession() {
+  return {
+    level: state.settings.level,
+    level_name: state.settings.level === 'cet4' ? '大学英语四级' : '大学英语六级',
+    translation: $('translation').value,
+    review: {
+      score: state.preview.score || {},
+      segments: state.preview.segments,
+      dimensions: [],
+    },
+  };
+}
+
+function applyLiveScore(sc) {
+  state.preview.score = sc;
+  const pseudo = _previewSession();
+  $('live-score').innerHTML = renderScore(pseudo, sc || {});
+}
+
+function applyLiveSegments(list) {
+  state.preview.segments.push(...list);
+  const pseudo = _previewSession();
+  $('live-annotated').innerHTML = renderAnnotated(pseudo, pseudo.review);
+  $('live-notes').innerHTML = renderNotes(pseudo.review, pseudo.translation);
 }
 
 /* ============================================================
@@ -450,11 +497,13 @@ function renderAnnotated(session, rv) {
 
 /* ---------- 批注卡片 ---------- */
 
-function renderNotes(rv) {
+function renderNotes(rv, translation) {
   const segments = rv.segments || [];
   if (!segments.length) return '';
 
-  const text = state.session ? state.session.translation : '';
+  const text = translation != null
+    ? translation
+    : (state.session ? state.session.translation : '');
   const spans = buildSpans(text, segments);
   const noBySi = {};
   spans.forEach((s) => { noBySi[s.si] = s.no; });
@@ -506,7 +555,7 @@ function bindNoteInteraction() {
 
 let lookupSeq = 0;
 
-async function doLookup() {
+async function doLookup(forceAi = false) {
   const input = $('lookup-input');
   const query = input.value.trim();
   if (!query) {
@@ -516,23 +565,101 @@ async function doLookup() {
 
   const panel = $('lookup-panel');
   panel.hidden = false;
-  panel.innerHTML = '<div class="lk-loading"><i></i>查询中…</div>';
+
+  // 走本地词典时几乎是瞬时的，不必显示"查询中"，避免闪一下
+  if (!forceAi) {
+    panel.innerHTML = '<div class="lk-loading"><i></i>查询中…</div>';
+  } else {
+    const tip = panel.querySelector('[data-enrich]');
+    if (tip) {
+      tip.classList.add('loading');
+      tip.textContent = '正在请求例句和搭配…';
+    }
+  }
 
   const seq = ++lookupSeq;
   try {
     const res = await fetch('/api/lookup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({ query, force_ai: forceAi }),
     });
     const data = await res.json();
     if (seq !== lookupSeq) return;
     if (!res.ok) throw new Error(data.error || '查询失败');
-    panel.innerHTML = renderLookup(data);
+
+    if (data.source === 'local' && data.direction === 'zh2en') {
+      panel.innerHTML = renderCnCandidates(data);
+    } else if (data.source === 'local') {
+      panel.innerHTML = renderLocalLookup(data);
+    } else {
+      panel.innerHTML = renderLookup(data);
+    }
   } catch (err) {
     if (seq !== lookupSeq) return;
     panel.innerHTML = `<div class="lk-err">${esc(err.message || '查询失败，再试一次')}</div>`;
   }
+}
+
+/* ---------- 本地词典结果 ---------- */
+
+function stars(n) {
+  const k = Math.max(0, Math.min(5, Number(n) || 0));
+  return k ? `<span class="lk-stars" title="柯林斯词频星级">${"★".repeat(k)}${"☆".repeat(5 - k)}</span>` : '';
+}
+
+function renderLocalLookup(d) {
+  const entries = (d.entries || []).map((e) => `
+    <div class="lk-entry">
+      <span class="lk-pos">${esc(e.pos || '')}</span>
+      <div class="lk-mean">${esc(e.meaning || '')}</div>
+    </div>`).join('');
+
+  const defs = (d.definition || []).map((x) => `<p class="lk-def">${esc(x)}</p>`).join('');
+  const tags = (d.tags || []).map((t) => `<span class="tag-exam">${esc(t)}</span>`).join('');
+  const forms = (d.forms || []).map((f) => `${esc(f.label)} ${esc(f.form)}`).join(' · ');
+
+  return `
+    <div class="lk-head">
+      <span class="lk-word">${esc(d.head || d.query || '')}</span>
+      ${d.phonetic ? `<span class="lk-phonetic">${esc(d.phonetic)}</span>` : ''}
+      ${stars(d.collins)}
+      <span class="lk-badge">词典</span>
+    </div>
+    ${d.matched ? `<p class="lk-matched">由 ${esc(d.matched)} 变化而来</p>` : ''}
+    ${entries}
+    ${defs ? `<div class="lk-defs">${defs}</div>` : ''}
+    ${tags ? `<div class="lk-tags lk-tags-tight">${tags}</div>` : ''}
+    ${forms ? `<p class="lk-forms">${forms}</p>` : ''}
+    <div class="lk-missing">
+      <span>例句 · 常见搭配 · 考点　尚未生成</span>
+      <button type="button" class="lk-enrich" data-enrich="1">用 AI 生成例句和搭配</button>
+    </div>`;
+}
+
+function renderCnCandidates(d) {
+  const items = (d.candidates || []).map((c) => `
+    <div class="lk-cand">
+      <div class="lk-cand-head">
+        <span class="lk-cand-word">${esc(c.head)}</span>
+        ${c.phonetic ? `<span class="lk-phonetic">${esc(c.phonetic)}</span>` : ''}
+        ${stars(c.collins)}
+      </div>
+      ${(c.entries || []).map((e) => `
+        <div class="lk-cand-mean">${e.pos ? `<i>${esc(e.pos)}</i>` : ''}${esc(e.meaning)}</div>`).join('')}
+    </div>`).join('');
+
+  return `
+    <div class="lk-head">
+      <span class="lk-word">${esc(d.query)}</span>
+      <span class="lk-dir">中 → 英</span>
+      <span class="lk-badge">词典</span>
+    </div>
+    <p class="lk-sub" style="margin-top:10px">可能对应的英文</p>
+    ${items}
+    <button type="button" class="lk-enrich" data-enrich="1">
+      让 AI 给出更贴切的表达
+    </button>`;
 }
 
 function renderLookup(d) {
@@ -1326,13 +1453,19 @@ function bindEvents() {
   });
 
   // ---------- 查词 ----------
-  $('lookup-submit').addEventListener('click', doLookup);
+  $('lookup-submit').addEventListener('click', () => doLookup(false));
   $('lookup-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      doLookup();
+      doLookup(false);
     }
     if (e.key === 'Escape') closeLookup();
+  });
+
+  // 本地词典结果里的「补充例句和搭配」
+  $('lookup-panel').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-enrich]');
+    if (btn && !btn.classList.contains('loading')) doLookup(true);
   });
 
   // 点空白处收起查词面板

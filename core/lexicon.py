@@ -1,0 +1,398 @@
+"""本地离线词典（ECDICT 精简版）。
+
+为什么要这个：查一个词走 API 要等 10 秒左右，而其中 85% 的时间是在等服务端
+吐第一个字。单词释义这类信息本来就在词典里，没必要每次都去问模型。
+
+数据来源：https://github.com/skywind3000/ECDICT （MIT）
+本库只保留四六级相关及高频词（约 2.2 万条），由 scripts/build_dict.py 生成。
+
+词典不存在时 available() 返回 False，调用方应自动降级到在线查询。
+"""
+
+from __future__ import annotations
+
+import re
+import sqlite3
+import threading
+from pathlib import Path
+
+DB_PATH = Path(__file__).resolve().parent.parent / "assets" / "dict.db"
+
+# 考试标签 → 中文
+TAG_LABEL = {
+    "zk": "中考",
+    "gk": "高考",
+    "cet4": "四级",
+    "cet6": "六级",
+    "ky": "考研",
+    "toefl": "托福",
+    "ielts": "雅思",
+    "gre": "GRE",
+}
+
+# exchange 字段里的词形代号
+FORM_LABEL = {
+    "p": "过去式",
+    "d": "过去分词",
+    "i": "现在分词",
+    "3": "第三人称单数",
+    "s": "复数",
+    "r": "比较级",
+    "t": "最高级",
+    "0": "原形",
+    "1": "原形变化",
+}
+
+_tls = threading.local()
+
+
+def _conn() -> sqlite3.Connection:
+    con = getattr(_tls, "con", None)
+    if con is None:
+        con = sqlite3.connect(str(DB_PATH), check_same_thread=False)
+        con.row_factory = sqlite3.Row
+        con.execute("PRAGMA query_only=ON")
+        _tls.con = con
+    return con
+
+
+def available() -> bool:
+    try:
+        return DB_PATH.exists() and DB_PATH.stat().st_size > 0
+    except OSError:
+        return False
+
+
+def stats() -> dict:
+    if not available():
+        return {"available": False, "words": 0, "size_mb": 0}
+    try:
+        n = _conn().execute("SELECT COUNT(*) FROM dict").fetchone()[0]
+    except sqlite3.Error:
+        n = 0
+    return {
+        "available": True,
+        "words": n,
+        "size_mb": round(DB_PATH.stat().st_size / 1024 / 1024, 1),
+    }
+
+
+# ------------------------------------------------------------
+# 词形还原
+# ------------------------------------------------------------
+
+def _candidates(word: str) -> list[str]:
+    """按常见构词规则猜原形。词典查不到时依次尝试。"""
+    out: list[str] = []
+    w = word
+
+    if w.endswith("ies") and len(w) > 4:
+        out.append(w[:-3] + "y")
+    if w.endswith("ves") and len(w) > 4:
+        out += [w[:-3] + "f", w[:-3] + "fe"]
+    if w.endswith("es") and len(w) > 3:
+        out.append(w[:-2])
+    if w.endswith("s") and not w.endswith("ss") and len(w) > 3:
+        out.append(w[:-1])
+    if w.endswith("ied") and len(w) > 4:
+        out.append(w[:-3] + "y")
+    if w.endswith("ed") and len(w) > 3:
+        out.append(w[:-2])
+        out.append(w[:-1])          # 双写辅音：planned → plan
+    if w.endswith("ing") and len(w) > 4:
+        out.append(w[:-3])
+        out.append(w[:-3] + "e")    # making → make
+        out.append(w[:-4])          # running → run
+    if w.endswith("er") and len(w) > 4:
+        out.append(w[:-2])
+        out.append(w[:-1])
+    if w.endswith("est") and len(w) > 5:
+        out.append(w[:-3])
+        out.append(w[:-2])
+    if w.endswith("ly") and len(w) > 4:
+        out.append(w[:-2])
+
+    seen = set()
+    uniq = []
+    for c in out:
+        if c and c != word and c not in seen:
+            seen.add(c)
+            uniq.append(c)
+    return uniq
+
+
+def _find(word: str):
+    try:
+        return _conn().execute(
+            "SELECT * FROM dict WHERE word = ?", (word,)
+        ).fetchone()
+    except sqlite3.Error:
+        return None
+
+
+# ------------------------------------------------------------
+# 释义解析
+# ------------------------------------------------------------
+
+_POS_RE = re.compile(r"^([a-z]{1,5}\.)\s*(.+)$", re.I)
+
+
+def _parse_translation(raw: str) -> list[dict]:
+    """ECDICT 的释义用字面量 \\n 分隔，不是真换行。"""
+    if not raw:
+        return []
+    text = raw.replace("\\n", "\n")
+    entries: list[dict] = []
+    for line in text.split("\n"):
+        line = line.strip()
+        if not line:
+            continue
+        # 跳过专业领域标注和网络释义，对四六级没用
+        if line.startswith("[网络]") or line.startswith("[经]") or line.startswith("[医]"):
+            continue
+        m = _POS_RE.match(line)
+        if m:
+            entries.append({"pos": m.group(1).lower(), "meaning": m.group(2).strip(), "note": ""})
+        else:
+            entries.append({"pos": "", "meaning": line, "note": ""})
+    return entries[:6]
+
+
+def _parse_forms(raw: str) -> list[dict]:
+    """exchange: 'd:embodied/3:embodies/p:embodied/i:embodying'"""
+    if not raw:
+        return []
+    out = []
+    for part in raw.split("/"):
+        if ":" not in part:
+            continue
+        code, form = part.split(":", 1)
+        label = FORM_LABEL.get(code.strip())
+        if label and form.strip():
+            out.append({"label": label, "form": form.strip()})
+    return out[:6]
+
+
+def _tag_labels(raw: str) -> list[str]:
+    if not raw:
+        return []
+    labels = []
+    for token in raw.split():
+        label = TAG_LABEL.get(token.lower())
+        if label and label not in labels:
+            labels.append(label)
+    return labels
+
+
+def _parse_definition(raw: str) -> list[str]:
+    """英文释义，取自 WordNet，最多两条。
+
+    开头的词性标记有 'n. ' 这种带点的，也有 's '（satellite adjective）不带点的，
+    只能按白名单剥掉这一两个字符 —— 早先用 lstrip 字母集会连整句一起吃掉。
+    """
+    if not raw:
+        return []
+    text = raw.replace("\\n", "\n")
+    out = []
+    for line in text.split("\n"):
+        line = line.strip()
+        if not line:
+            continue
+        line = re.sub(r"^(?:n|v|a|s|r)\.?\s+", "", line, count=1)
+        if line:
+            out.append(line)
+        if len(out) >= 2:
+            break
+    return out
+
+
+# ------------------------------------------------------------
+# 查询
+# ------------------------------------------------------------
+
+def lookup_en(word: str) -> dict | None:
+    """英文 → 中文。命中返回结构化结果，否则 None。"""
+    if not available():
+        return None
+
+    key = word.strip().lower()
+    if not key or not key.isascii():
+        return None
+
+    row = _find(key)
+    matched = key
+    if row is None:
+        for cand in _candidates(key):
+            row = _find(cand)
+            if row is not None:
+                matched = cand
+                break
+    if row is None:
+        return None
+
+    entries = _parse_translation(row["translation"] or "")
+    if not entries:
+        return None
+
+    phonetic = (row["phonetic"] or "").strip()
+    if phonetic and not phonetic.startswith("/"):
+        phonetic = f"/{phonetic}/"
+
+    return {
+        "query": word.strip(),
+        "direction": "en2zh",
+        "head": row["word"],
+        "phonetic": phonetic,
+        "definition": _parse_definition(row["definition"] or ""),
+        "entries": entries,
+        "examples": [],
+        "collocations": [],
+        "confusables": [],
+        "exam_tip": "",
+        "tags": _tag_labels(row["tag"] or ""),
+        "collins": int(row["collins"] or 0),
+        "forms": _parse_forms(row["exchange"] or ""),
+        "matched": matched if matched != key else "",
+        "source": "local",
+    }
+
+
+def lookup_zh(text: str, limit: int = 5) -> list[dict]:
+    """中文 → 英文候选。用释义做模糊匹配，返回按词频排序的候选。"""
+    if not available():
+        return []
+    q = text.strip()
+    if len(q) < 1:
+        return []
+
+    # 太长的中文句子不适合反查，交给模型
+    if len(q) > 8:
+        return []
+
+    try:
+        rows = _conn().execute(
+            "SELECT word, phonetic, translation, collins, frq FROM dict "
+            "WHERE translation LIKE ? "
+            "ORDER BY (CASE WHEN collins > 0 THEN 0 ELSE 1 END), frq "
+            "LIMIT ?",
+            (f"%{q}%", limit + 3),
+        ).fetchall()
+    except sqlite3.Error:
+        return []
+
+    out = []
+    seen = set()
+    for row in rows:
+        w = row["word"]
+        if w in seen:
+            continue
+        seen.add(w)
+        entries = _parse_translation(row["translation"] or "")
+        if not entries:
+            continue
+        phonetic = (row["phonetic"] or "").strip()
+        if phonetic and not phonetic.startswith("/"):
+            phonetic = f"/{phonetic}/"
+        out.append({
+            "head": w,
+            "phonetic": phonetic,
+            "entries": entries[:2],
+            "collins": int(row["collins"] or 0),
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def suggest(word: str, limit: int = 6) -> list[str]:
+    """拼错时给前缀补全建议。"""
+    if not available():
+        return []
+    q = word.strip().lower()
+    if len(q) < 2:
+        return []
+    try:
+        rows = _conn().execute(
+            "SELECT word FROM dict WHERE word LIKE ? ORDER BY frq LIMIT ?",
+            (f"{q}%", limit),
+        ).fetchall()
+    except sqlite3.Error:
+        return []
+    return [r["word"] for r in rows]
+
+
+# ------------------------------------------------------------
+# 例句 / 搭配缓存
+# ------------------------------------------------------------
+# ECDICT 只有释义，没有例句和搭配。这些只能让模型生成，但生成一次就够了：
+# 存下来，下次查同一个词直接秒回。用得越久，本地的"详细释义"越全。
+
+ENRICH_DB = Path(__file__).resolve().parent.parent / "data" / "enrich.db"
+_enrich_tls = threading.local()
+
+
+def _enrich_conn() -> sqlite3.Connection:
+    con = getattr(_enrich_tls, "con", None)
+    if con is None:
+        ENRICH_DB.parent.mkdir(parents=True, exist_ok=True)
+        con = sqlite3.connect(str(ENRICH_DB), timeout=5.0)
+        con.execute(
+            "CREATE TABLE IF NOT EXISTS enrich ("
+            "  word TEXT PRIMARY KEY,"
+            "  payload TEXT NOT NULL,"
+            "  created_at TEXT NOT NULL"
+            ")"
+        )
+        con.commit()
+        _enrich_tls.con = con
+    return con
+
+
+def get_enriched(word: str) -> dict | None:
+    """取之前模型生成过的完整词条（含例句、搭配、考点）。"""
+    key = word.strip().lower()
+    if not key:
+        return None
+    try:
+        row = _enrich_conn().execute(
+            "SELECT payload FROM enrich WHERE word = ?", (key,)
+        ).fetchone()
+    except sqlite3.Error:
+        return None
+    if not row:
+        return None
+    try:
+        import json
+
+        data = json.loads(row[0])
+        return data if isinstance(data, dict) else None
+    except (ValueError, TypeError):
+        return None
+
+
+def save_enriched(word: str, payload: dict) -> None:
+    """把模型结果落盘，供下次直接命中。"""
+    key = word.strip().lower()
+    if not key or not isinstance(payload, dict):
+        return
+    try:
+        import json
+        from datetime import datetime
+
+        con = _enrich_conn()
+        con.execute(
+            "INSERT INTO enrich (word, payload, created_at) VALUES (?, ?, ?) "
+            "ON CONFLICT(word) DO UPDATE SET payload=excluded.payload, created_at=excluded.created_at",
+            (key, json.dumps(payload, ensure_ascii=False), datetime.now().isoformat(timespec="seconds")),
+        )
+        con.commit()
+    except sqlite3.Error:
+        pass
+
+
+def enrich_stats() -> dict:
+    try:
+        n = _enrich_conn().execute("SELECT COUNT(*) FROM enrich").fetchone()[0]
+    except sqlite3.Error:
+        n = 0
+    return {"cached": n}

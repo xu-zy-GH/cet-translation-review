@@ -250,7 +250,7 @@ body {
   top: calc(100% + 8px);
   left: 0;
   z-index: 40;
-  width: min(430px, calc(100vw - 44px));
+  width: min(462px, calc(100vw - 44px));
   max-height: 62vh;
   overflow-y: auto;
   padding: 15px 17px;
@@ -401,6 +401,173 @@ body {
 }
 
 .lk-err { padding: 12px 2px; font-size: var(--fs-sm); color: var(--red); line-height: 1.8; }
+
+/* ---------- 本地词典结果 ---------- */
+
+.lk-badge {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  font-size: 10px;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
+}
+
+.lk-stars {
+  font-size: 10px;
+  color: var(--c-wording);
+  letter-spacing: -0.06em;
+}
+
+.lk-matched {
+  margin: 6px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.lk-forms {
+  margin: 8px 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+/* 英文释义（WordNet），给中文释义补一层语感 */
+.lk-defs {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--rule);
+}
+
+.lk-def {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+/* 本地结果缺失的部分，明确告诉用户可以补 */
+.lk-missing {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--radius-sm);
+  background: var(--paper-sunk);
+}
+
+.lk-missing > span {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+
+.lk-missing .lk-enrich {
+  margin-top: 7px;
+  border-color: transparent;
+  background: var(--paper-lit);
+  border: 1px solid var(--rule-2);
+  text-align: center;
+}
+
+.lk-tags-tight {
+  margin-top: 8px;
+}
+
+.tag-exam {
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 22%, transparent);
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 0.04em;
+}
+
+/* 「补充例句和搭配」——本地结果与 AI 详解之间的桥 */
+.lk-enrich {
+  display: block;
+  width: 100%;
+  margin-top: 13px;
+  padding: 8px 12px;
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+              background var(--dur-fast) ease;
+}
+
+.lk-enrich::after {
+  content: " →";
+  opacity: 0.6;
+}
+
+.lk-enrich:hover:not(.loading) {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-tint);
+}
+
+.lk-enrich.loading {
+  border-style: solid;
+  border-color: var(--rule-2);
+  color: var(--ink-3);
+  cursor: default;
+  animation: pulse-soft 1.5s ease-in-out infinite;
+}
+
+.lk-enrich.loading::after { content: ""; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+/* 中译英候选 */
+.lk-cand {
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.lk-cand:last-of-type { border-bottom: 0; }
+
+.lk-cand-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lk-cand-word {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lk-cand-mean {
+  margin-top: 3px;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.lk-cand-mean i {
+  margin-right: 5px;
+  font-style: italic;
+  color: var(--red);
+  font-family: var(--font-serif);
+}
+
+.lk-cand-mean + .lk-cand-mean { margin-top: 1px; }
 
 /* ============================================================
    折叠控件
@@ -1096,6 +1263,28 @@ body {
    ============================================================ */
 
 .result-body { padding: 18px 20px 28px; }
+
+/* 批改进行中的占位提示 */
+.live-hint {
+  margin: 0 0 4px;
+  padding: 26px 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+}
+
+.live-hint::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1.4s ease-in-out infinite;
+}
 
 /* ---------- 分数区 ---------- */
 
