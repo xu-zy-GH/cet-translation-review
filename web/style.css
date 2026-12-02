@@ -302,28 +302,65 @@ body {
 
 .lk-entry:last-of-type { border-bottom: 0; }
 
-.lk-pos {
+/* 释义序号：1 最常用，往后越偏 */
+.lk-rank {
   flex: none;
-  width: 44px;
-  padding-top: 2px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-2);
   font-family: var(--font-serif);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.lk-entry.is-hot .lk-rank {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fdf6ec;
+  font-weight: 600;
+}
+
+.lk-entry-body { flex: 1; min-width: 0; }
+
+.lk-pos-inline {
+  margin-right: 5px;
+  font-family: var(--font-serif);
+  font-style: italic;
   font-size: var(--fs-sm);
   color: var(--red);
-  font-style: italic;
 }
 
-.lk-mean {
-  flex: 1;
-  font-size: var(--fs-body);
-  line-height: 1.7;
+.lk-hot {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 9%, transparent);
+  font-size: 9.5px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--red);
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
 }
 
-.lk-mean em {
+.lk-note {
   display: block;
   margin-top: 3px;
   font-size: var(--fs-xs);
-  font-style: normal;
+  line-height: 1.65;
   color: var(--ink-3);
+}
+
+.lk-mean {
+  font-size: var(--fs-body);
+  line-height: 1.7;
 }
 
 .lk-sub {

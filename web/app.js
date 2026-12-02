@@ -384,6 +384,32 @@ function section(num, title, body, collapsed = false) {
   </section>`;
 }
 
+/* ---------- 释义列表（带常用度标记） ----------
+   词典没有给出释义级词频，但释义本身是按常用度排的：
+   第一条最常用，越往后越偏、越专业。用序号 + 「常用」标出这一层，
+   不编造百分比。 */
+
+function renderEntries(entries, opts = {}) {
+  const list = entries || [];
+  if (!list.length) return '';
+
+  return list.map((e, i) => {
+    const hot = i === 0;
+    return `
+      <div class="lk-entry${hot ? ' is-hot' : ''}">
+        <span class="lk-rank">${i + 1}</span>
+        <div class="lk-entry-body">
+          <div class="lk-mean">
+            ${e.pos ? `<span class="lk-pos-inline">${esc(e.pos)}</span>` : ''}
+            ${esc(e.meaning || '')}
+            ${hot && !opts.noHot ? '<span class="lk-hot">最常用</span>' : ''}
+          </div>
+          ${e.note ? `<span class="lk-note">${esc(e.note)}</span>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
 function renderScore(session, score) {
   const dims = session.review.dimensions || [];
   const dimHtml = dims.map((d) => {
@@ -609,11 +635,7 @@ function stars(n) {
 }
 
 function renderLocalLookup(d) {
-  const entries = (d.entries || []).map((e) => `
-    <div class="lk-entry">
-      <span class="lk-pos">${esc(e.pos || '')}</span>
-      <div class="lk-mean">${esc(e.meaning || '')}</div>
-    </div>`).join('');
+  const entries = renderEntries(d.entries);
 
   const defs = (d.definition || []).map((x) => `<p class="lk-def">${esc(x)}</p>`).join('');
   const tags = (d.tags || []).map((t) => `<span class="tag-exam">${esc(t)}</span>`).join('');
@@ -681,11 +703,7 @@ function renderCnCandidates(d) {
 
 function renderLookup(d) {
   const dirLabel = d.direction === 'en2zh' ? '英 → 中' : '中 → 英';
-  const entries = (d.entries || []).map((e) => `
-    <div class="lk-entry">
-      <span class="lk-pos">${esc(e.pos || '')}</span>
-      <div class="lk-mean">${esc(e.meaning || '')}${e.note ? `<em>${esc(e.note)}</em>` : ''}</div>
-    </div>`).join('');
+  const entries = renderEntries(d.entries);
 
   const examples = (d.examples || []).map((x) => `
     <div class="lk-ex">
