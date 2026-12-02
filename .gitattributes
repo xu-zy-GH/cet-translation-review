@@ -1,9 +1,12 @@
-# 默认：文本文件统一用 LF，Windows 上的批处理例外
+# 默认：文本文件统一用 LF
 * text=auto eol=lf
 
-# Windows 批处理必须是 CRLF，否则 cmd 会解析错乱（双击闪退）
-*.bat text eol=crlf
-*.cmd text eol=crlf
+# Windows 批处理必须原样保留 CRLF。
+# 这里用 -text（不做任何转换）而不是 eol=crlf：
+# eol=crlf 只在 checkout 时生效，仓库里存的仍是 LF，
+# 通过 GitHub "Download ZIP" 拿到的就是 LF 版本，双击会闪退。
+*.bat -text
+*.cmd -text
 
 # 脚本与源码
 *.py   text eol=lf
