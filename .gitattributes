@@ -1,0 +1,25 @@
+# 默认：文本文件统一用 LF，Windows 上的批处理例外
+* text=auto eol=lf
+
+# Windows 批处理必须是 CRLF，否则 cmd 会解析错乱（双击闪退）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 脚本与源码
+*.py   text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.txt  text eol=lf
+
+# 二进制，别做任何转换
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
