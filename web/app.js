@@ -199,7 +199,7 @@ async function handleImage(file) {
     const res = await fetch('/api/ocr', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: dataUrl }),
+      body: JSON.stringify({ image: dataUrl, mode: currentMode() }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '识别失败');

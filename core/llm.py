@@ -283,13 +283,18 @@ def collect_text(
 # 图片识别
 # ------------------------------------------------------------
 
-def ocr_image(data_url: str) -> str:
-    """把图片交给多模态模型提取中文原文。"""
+def ocr_image(data_url: str, mode: str = "translate") -> str:
+    """把图片交给多模态模型提取题干。
+
+    翻译模式只取中文原文；作文模式要题目 + 提纲，两者规则不同
+    （作文模式若沿用翻译那套，会把英文题目一起丢掉）。
+    """
+    prompt = P.OCR_PROMPT_ESSAY if mode == "essay" else P.OCR_PROMPT_TRANSLATE
     messages = [
         {
             "role": "user",
             "content": [
-                {"type": "text", "text": P.OCR_PROMPT},
+                {"type": "text", "text": prompt},
                 {"type": "image_url", "image_url": {"url": data_url}},
             ],
         }

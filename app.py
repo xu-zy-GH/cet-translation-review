@@ -121,22 +121,66 @@ def post_settings():
 # 图片识别题面
 # ------------------------------------------------------------
 
+_RE_PAGE_NO = re.compile(r"^[\s\-—–~·]*\d{1,3}[\s\-—–~·]*$")
+_RE_PAGE_CN = re.compile(r"^第\s*\d+\s*页(\s*[，,]?\s*共\s*\d+\s*页)?$")
+_RE_SCORE_ONLY = re.compile(r"^[（(]?\s*\d+\s*分\s*[）)]?$")
+_RE_DIRECTIONS = re.compile(r"^\s*Directions\s*[:：]\s*", re.I)
+
+
+def _clean_ocr(text: str, mode: str) -> str:
+    """兜底清洗：模型偶尔仍会带回页码、分值、指令标签。
+
+    宁可少删也不多删 —— 只处理整行都是噪声的情况，正文一个字都不动。
+    """
+    text = text.replace("```", "")
+    kept = []
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        s = line.strip()
+        if not s:
+            kept.append("")
+            continue
+        if _RE_PAGE_NO.match(s) or _RE_PAGE_CN.match(s) or _RE_SCORE_ONLY.match(s):
+            continue
+
+        if mode == "essay":
+            # 作文题要保留题面，只把 "Directions:" 这个标签去掉
+            m = _RE_DIRECTIONS.match(line)
+            if m:
+                rest = line[m.end():].strip()
+                if not rest:
+                    continue
+                line = rest
+        else:
+            # 翻译题整行英文指令都是噪声
+            if _RE_DIRECTIONS.match(line):
+                continue
+        kept.append(line)
+
+    joined = "\n".join(kept)
+    return re.sub(r"\n{3,}", "\n\n", joined).strip()
+
+
 @app.post("/api/ocr")
 def ocr():
     data = request.get_json(silent=True) or {}
     image = (data.get("image") or "").strip()
+    mode = "essay" if data.get("mode") == "essay" else "translate"
     if not image.startswith("data:image/"):
         return _fail("请上传图片文件")
     if len(image) > 14 * 1024 * 1024:
         return _fail("图片过大，请压缩到 10MB 以内")
 
     try:
-        text = llm.ocr_image(image)
+        text = llm.ocr_image(image, mode)
     except llm.LLMError as exc:
         return _fail(str(exc), 502)
 
+    text = _clean_ocr(text, mode)
     if "__NO_CHINESE__" in text or not text.strip():
-        return _fail("这张图片里没有找到中文题目，换一张或手动输入题目")
+        msg = ("这张图片里没有找到作文题目，换一张或手动输入"
+               if mode == "essay" else "这张图片里没有找到中文题目，换一张或手动输入题目")
+        return _fail(msg)
     return jsonify({"text": text})
 
 
