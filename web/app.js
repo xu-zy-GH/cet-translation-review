@@ -1,5 +1,5 @@
 /* ============================================================
-   译评 · 前端
+   译作 · 前端
    ------------------------------------------------------------
    约定：
    - 所有来自模型的内容插入 DOM 前必须过 esc()，避免注入。
@@ -413,6 +413,7 @@ async function runReview() {
   try {
     await sse('/api/review', {
       level: state.settings.level,
+      mode: currentMode(),
       source,
       translation,
     }, (ev) => {
@@ -568,7 +569,7 @@ function renderScore(session, score) {
       </div>
       <div class="score-side">
         <div class="score-band">
-          <h3>${esc(bandTitle(score.band))}</h3>
+          <h3>${esc(bandTitle(score.band, session.mode))}</h3>
           <span class="band-chip">${esc(score.band || '')} 分档</span>
         </div>
         <p class="band-note">${esc(score.band_note || '')}</p>
@@ -578,8 +579,9 @@ function renderScore(session, score) {
     ${dims.length ? `<div class="dims">${dimHtml}</div>` : ''}`;
 }
 
-function bandTitle(band) {
-  const map = {
+function bandTitle(band, mode) {
+  // 翻译和作文的档位描述不是一套词：译文讲"达意"，作文讲"切题"
+  const translate = {
     '13-15': '表达准确，行文流畅',
     '10-12': '基本达意，略有瑕疵',
     '7-9': '勉强达意，错误较多',
@@ -587,6 +589,15 @@ function bandTitle(band) {
     '1-3': '支离破碎',
     '0': '未成篇',
   };
+  const essay = {
+    '13-15': '切题，通顺连贯',
+    '10-12': '切题，少量错误',
+    '7-9': '基本切题，错误较多',
+    '4-6': '表达不清，连贯性差',
+    '1-3': '条理不清，思路紊乱',
+    '0': '未成篇或跑题',
+  };
+  const map = mode === 'essay' ? essay : translate;
   return map[band] || '本次批改';
 }
 
@@ -626,9 +637,10 @@ function renderAnnotated(session, rv) {
   const text = session.translation || '';
   const segments = rv.segments || [];
   const spans = buildSpans(text, segments);
+  const title = session.mode === 'essay' ? '批注版作文' : '批注版译文';
 
   if (!spans.length) {
-    return section('01', '批注版译文', `
+    return section('01', title, `
       <div class="annotated">${esc(text)}</div>
       <div class="legend"><span>本次没有检出需要标注的问题</span></div>`);
   }
@@ -649,7 +661,7 @@ function renderAnnotated(session, rv) {
     return `<span><i style="--lg:${colorVar}"></i>${esc(TYPE_LABEL[t] || t)}</span>`;
   }).join('');
 
-  return section('01', '批注版译文', `
+  return section('01', title, `
     <div class="annotated" id="annotated">${html}</div>
     <div class="legend">${legend}</div>`);
 }
@@ -920,7 +932,7 @@ function renderGrammarNotes(list) {
       ${g.example ? `<div class="eg">${esc(g.example)}</div>` : ''}
     </div>`).join('');
   // 语法讲解通常最长，默认折叠，避免把后面的词组挤到看不见
-  return section('04', '语法讲解', items, true);
+  return section('04', '语法讲解', items);
 }
 
 function renderPhrases(list) {
@@ -1278,7 +1290,7 @@ async function runSummary() {
     const res = await fetch('/api/summary', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({}),
+      body: JSON.stringify({ mode: currentMode() }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '汇总失败');
@@ -1460,11 +1472,73 @@ function setLevel(level, persist = true) {
   }
 }
 
+/* 翻译 / 作文 两种批改模式：输入区文案、请求参数、结果标题都要跟着换 */
+const MODE_TEXT = {
+  translate: {
+    step: '题面',
+    hint: '导入图片或粘贴中文原文',
+    placeholder: '把中文原文粘贴到这里，或从图片识别后在此校对…',
+    inputLabel: '你的译文',
+    inputPlaceholder: 'Write your translation here…',
+    reviewed: '批注版译文',
+    submit: '开始批改',
+  },
+  essay: {
+    step: '作文题',
+    hint: '粘贴英文题目与中文提纲',
+    placeholder: '把作文题目、提纲粘贴到这里。例如：\nDirections: Write an essay on the importance of reading.\n1. 阅读的重要性\n2. 如何培养阅读习惯',
+    inputLabel: '你的作文',
+    inputPlaceholder: 'Write your essay here…',
+    reviewed: '批注版作文',
+    submit: '开始批改',
+  },
+};
+
+function currentMode() {
+  return state.settings.mode === 'essay' ? 'essay' : 'translate';
+}
+
+function setMode(mode, persist = true) {
+  const m = mode === 'essay' ? 'essay' : 'translate';
+  state.settings.mode = m;
+  document.querySelectorAll('.mode-switch button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.mode === m);
+  });
+
+  const t = MODE_TEXT[m];
+  const step = document.querySelector('#card-source .step');
+  const title = document.querySelector('#card-source h2');
+  if (step) step.textContent = '01';
+  if (title) title.textContent = t.step;
+  $('source-hint').textContent = t.hint;
+  $('source-text').placeholder = t.placeholder;
+
+  const writeTitle = document.querySelector('#card-write h2');
+  if (writeTitle) writeTitle.textContent = t.inputLabel;
+  $('translation').placeholder = t.inputPlaceholder;
+  $('btn-review').textContent = t.submit;
+
+  document.body.classList.toggle('mode-essay', m === 'essay');
+
+  if (persist) {
+    fetch('/api/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: m }),
+    }).catch(() => {});
+  }
+}
+
 /* ============================================================
    事件绑定与初始化
    ============================================================ */
 
 function bindEvents() {
+  // 批改类型（翻译 / 作文）
+  document.querySelectorAll('.mode-switch button').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+
   // 级别
   document.querySelectorAll('.level-switch button').forEach((btn) => {
     btn.addEventListener('click', () => setLevel(btn.dataset.level));
@@ -1716,6 +1790,7 @@ async function init() {
     if (!$('font-select').value) $('font-select').value = 'Times New Roman';
     applyEditorStyle();
     setLevel(state.settings.level || 'cet6', false);
+    setMode(state.settings.mode || 'translate', false);
   } catch (_) { /* 用默认值 */ }
 
   restoreDraft();

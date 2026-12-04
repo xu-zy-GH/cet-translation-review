@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>译评 · 四六级翻译批改工作台</title>
+<title>译作 · 四六级翻译与作文批改台</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23B5342B'/><text x='16' y='23' font-size='19' text-anchor='middle' fill='%23FBF7EF' font-family='serif'>译</text></svg>">
 </head>
@@ -15,8 +15,8 @@
   <div class="brand">
     <span class="seal" aria-hidden="true">译</span>
     <div class="brand-text">
-      <h1>译评</h1>
-      <p>四六级翻译批改</p>
+      <h1>译作</h1>
+      <p>四六级 · 翻译与作文</p>
     </div>
   </div>
 
@@ -30,6 +30,11 @@
            placeholder="查词 · 中英互查">
     <button type="button" id="lookup-submit" aria-label="查询">↵</button>
     <div class="lookup-panel" id="lookup-panel" hidden></div>
+  </div>
+
+  <div class="mode-switch" role="group" aria-label="批改类型">
+    <button type="button" data-mode="translate" class="on">翻译</button>
+    <button type="button" data-mode="essay">作文</button>
   </div>
 
   <div class="level-switch" role="group" aria-label="考试级别">

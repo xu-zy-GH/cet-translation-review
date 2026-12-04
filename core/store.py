@@ -26,6 +26,7 @@ _lock = threading.RLock()
 
 DEFAULT_SETTINGS = {
     "level": "cet6",
+    "mode": "translate",
     "fontFamily": "Times New Roman",
     "fontSize": 17,
     "lineHeight": 2.0,

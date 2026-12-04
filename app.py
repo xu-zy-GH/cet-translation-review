@@ -1,4 +1,4 @@
-"""译评 · 四六级翻译批改工作台 —— 本地后端。
+"""译作 · 四六级翻译与作文批改台 —— 本地后端。
 
 安全约定：
 - 服务只绑定 127.0.0.1，并校验 Host，避免被局域网或 DNS rebinding 访问。
@@ -250,17 +250,27 @@ def _clean_one_segment(seg, translation: str) -> dict | None:
 def review():
     data = request.get_json(silent=True) or {}
     level = data.get("level") if data.get("level") in prompts.LEVEL_META else "cet6"
+    mode = "essay" if data.get("mode") == "essay" else "translate"
     source = (data.get("source") or "").strip()
     translation = (data.get("translation") or "").strip()
 
-    if len(source) < 10:
-        return _fail("题目原文太短，请先导入或粘贴完整的题干")
-    if len(translation) < 10:
-        return _fail("译文太短，至少写一两句话再来批改")
-    if len(translation) > 8000:
-        return _fail("译文过长，超出本题合理范围")
+    if mode == "essay":
+        if len(source) < 8:
+            return _fail("请先填写作文题目（可直接粘贴英文题目和中文提纲）")
+        if len(translation) < 40:
+            return _fail("作文太短，至少写出一段完整的内容再来批改")
+        if len(translation) > 6000:
+            return _fail("作文过长，超出本题合理范围")
+        messages = prompts.build_essay_messages(level, source, translation)
+    else:
+        if len(source) < 10:
+            return _fail("题目原文太短，请先导入或粘贴完整的题干")
+        if len(translation) < 10:
+            return _fail("译文太短，至少写一两句话再来批改")
+        if len(translation) > 8000:
+            return _fail("译文过长，超出本题合理范围")
+        messages = prompts.build_review_messages(level, source, translation)
 
-    messages = prompts.build_review_messages(level, source, translation)
     events: queue.Queue = queue.Queue()
 
     def worker():
@@ -340,7 +350,7 @@ def review():
                 yield _sse({"segs": payload})
                 continue
 
-            session = _persist_review(level, source, translation, payload)
+            session = _persist_review(level, source, translation, payload, mode)
             yield _sse({"result": session})
             return
 
@@ -351,13 +361,14 @@ def review():
     )
 
 
-def _persist_review(level: str, source: str, translation: str, review: dict) -> dict:
+def _persist_review(level: str, source: str, translation: str, review: dict, mode: str = "translate") -> dict:
     """把一次批改落盘，并做一层结构清洗，防止模型少字段让前端崩。"""
     score = review.get("score") or {}
     session = {
         "id": store.new_id(),
         "created_at": store.now_iso(),
         "level": level,
+        "mode": mode,
         "level_name": prompts.LEVEL_META[level]["name"],
         "source": source,
         "translation": translation,
@@ -660,12 +671,16 @@ def lookup():
 def summary():
     data = request.get_json(silent=True) or {}
     ids = data.get("ids") or []
+    mode = "essay" if data.get("mode") == "essay" else "translate"
     sessions = store.load_sessions()
+    # 翻译和作文的问题类型没有可比性，各自归纳各自的
+    sessions = [s for s in sessions if (s.get("mode") or "translate") == mode]
     if ids:
         wanted = set(ids)
         sessions = [s for s in sessions if s.get("id") in wanted]
     if len(sessions) < 1:
-        return _fail("还没有可汇总的练习记录")
+        kind = "作文" if mode == "essay" else "翻译"
+        return _fail(f"还没有可汇总的{kind}记录")
 
     records = []
     # 12 轮足够看出重复出现的问题。取太多会让输入膨胀，
@@ -785,7 +800,7 @@ def _print_banner(url: str, note: str = "") -> None:
     print(
         "\n"
         "  ============================================\n"
-        "   译评 · 四六级翻译批改工作台\n"
+        "   译作 · 四六级翻译与作文批改台\n"
         "  ============================================\n"
         f"   地址    {url}\n"
         f"   密钥    {key_line}\n"

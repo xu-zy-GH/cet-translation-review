@@ -181,6 +181,35 @@ body {
   color: var(--paper-lit);
 }
 
+/* 翻译 / 作文 切换：与级别切换同形，但用朱红标出当前模式 */
+.mode-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: var(--paper-lit);
+}
+
+.mode-switch button {
+  padding: 5px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.mode-switch button:hover { color: var(--ink); }
+
+.mode-switch button.on {
+  background: var(--red);
+  color: #fdf6ec;
+}
+
 .topbar-actions {
   margin-left: auto;
   display: flex;

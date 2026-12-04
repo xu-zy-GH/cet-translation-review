@@ -1,0 +1,46 @@
+# 这是 GitHub Actions 的工作流模板，不是仓库里的活动配置。
+#
+# 为什么放在这里：推送带 .github/workflows/ 的文件需要 token 具备 workflow 权限，
+# 普通 repo 权限的 token 会被 GitHub 拒绝。
+#
+# 想启用的话，在 GitHub 网页上：
+#   1. 打开仓库 → Add file → Create new file
+#   2. 文件名填 .github/workflows/ci.yml
+#   3. 把下面从 name: CI 开始的内容整段粘进去，提交
+#
+# 之后每次 push 都会自动跑语法检查、词典完整性、拼写检查和路由注册，
+# Actions 页面就会出现运行记录。
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check
+        run: |
+          python -m py_compile app.py
+          python -m py_compile core/*.py
+          python -m py_compile scripts/*.py
+
+      - name: Self test
+        run: python scripts/selftest.py
