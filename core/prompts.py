@@ -70,15 +70,15 @@ ISSUE_TYPE_LIST = "\n".join(f"  - {k}：{v}" for k, v in ISSUE_TYPES.items())
 # 三、图片题面识别
 # ============================================================
 
-OCR_BASE_RULES = """
+OCR_COMMON_RULES = """
 【必须剔除】
-- 英文作答指令，如 "Directions: ..."、"You should write at least 120 words..."
 - 题型标题，如 "Part I Writing"、"Section A"、"Translation"、"Writing"
 - 题号与分值，如 "Part I (30 minutes)"、"第 56 题"、"(15 分)"
 - 页眉页脚、页码、考号、姓名栏、条形码描述、水印文字
 - 试卷上的答题卡提示、装订线文字、"请在各题目的答题区域内作答"之类的说明
-- 图片里出现的铅笔划线、圈注、手写批注
+- 图片里出现的铅笔划线、圈注、手写批注"""
 
+OCR_KEEP_RULES = """
 【必须保留】
 - 题干正文本身，逐字照录，一个标点都不改
 - 原文的分段（用空行分隔段落）
@@ -88,35 +88,41 @@ OCR_BASE_RULES = """
 - 一页里如果有多道题，只取与本页作答指令对应的那一题，不要混入别的题目。
 - 只输出整理后的题干，不要任何解释、前缀、markdown 代码块标记。"""
 
-OCR_PROMPT_TRANSLATE = (
-    """你是一台试卷扫描仪，负责提取**四六级翻译题的中文原文**。
+# 翻译题：英文指令整行是噪声
+OCR_RULES_TRANSLATE = OCR_COMMON_RULES + """
+- 英文作答指令整行删除，如 "Directions: Translate the following passage into English."
+
+【必须保留】中文原文段落，逐字照录，不翻译、不改写、不补全、不润色。""" + OCR_KEEP_RULES
+
+# 作文题：字数要求是题目的一部分，不能当噪声删掉
+OCR_RULES_ESSAY = OCR_COMMON_RULES + """
+【特别注意】
+题目里自带的写作要求（如 "You should write at least 150 words but no more than 200 words"）
+是题目本身的一部分，**必须保留**，不要当成作答指令删掉。只需去掉 "Directions:" 这个标签。""" + OCR_KEEP_RULES
+
+OCR_PROMPT_TRANSLATE = """你是一台试卷扫描仪，负责提取**四六级翻译题的中文原文**。
 
 输出要求：
 - 只输出中文段落本身，不要翻译、不要改写、不要补全、不要润色。
 - 如果图片中同时出现中文原文与英文译文，只取中文原文。
 - 如果图片里没有任何中文段落，只输出这一行：__NO_CHINESE__
-"""
-    + OCR_BASE_RULES
-)
+""" + OCR_RULES_TRANSLATE
 
-OCR_PROMPT_ESSAY = (
-    """你是一台试卷扫描仪，负责提取**四六级作文题的题目与提纲**。
+OCR_PROMPT_ESSAY = """你是一台试卷扫描仪，负责提取**四六级作文题的题目与提纲**。
 
 输出要求：
-- 先输出题目英文原句（通常以 "Directions:" 或 "Write an essay on..." 开头，去掉 "Directions:" 这个标签本身）。
+- 先输出题目英文原句：去掉行首的 "Directions:" 标签，但其后的全部内容（包括字数要求）原样保留。
 - 紧接着输出提纲部分，逐条照录（中文提纲保留中文，英文提纲保留英文），每条单独一行，保留原有编号。
 - 题目与提纲之间空一行。
 - 如果图片里只有中文提纲没有英文题目，就只输出提纲。
 - 如果图片里既没有英文题目也没有中文提纲，只输出这一行：__NO_CHINESE__
 
-示例输出：
-Write an essay on the importance of reading. You should write at least 150 words.
+正确示例（注意字数要求被保留）：
+Write an essay on the importance of reading. You should write at least 150 words but no more than 200 words.
 
 1. 阅读的重要性
 2. 如何培养阅读习惯
-"""
-    + OCR_BASE_RULES
-)
+""" + OCR_RULES_ESSAY
 
 # 兼容旧引用
 OCR_PROMPT = OCR_PROMPT_TRANSLATE

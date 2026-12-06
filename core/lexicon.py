@@ -468,6 +468,8 @@ ALWAYS_OK = {
     "will", "would", "shall", "should", "can", "could", "may", "might", "must",
     "the", "and", "but", "not", "you", "her", "his", "its", "our", "their",
     "this", "that", "these", "those", "there", "what", "which", "when", "where",
+    # ECDICT 把 cannot 拆成 can + not 收，词条里没有连写形式，会误报
+    "cannot",
 }
 
 SUFFIXES = (

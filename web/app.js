@@ -70,7 +70,8 @@ function setBusy(busy) {
   const btn = $('btn-review');
   btn.disabled = busy;
   btn.classList.toggle('busy', busy);
-  btn.querySelector('.btn-label').textContent = busy ? '批改中' : '开始批改';
+  const label = btn.querySelector('.btn-label');
+  if (label) label.textContent = busy ? '批改中' : '开始批改';
   if (!busy) {
     $('stage-text').textContent = '';
     $('stage-text').classList.remove('active');
@@ -395,13 +396,14 @@ async function runReview() {
   const source = $('source-text').value.trim();
   const translation = $('translation').value.trim();
 
+  const essayMode = currentMode() === 'essay';
   if (source.length < 10) {
-    toast('先把中文原文导进来', 'err');
+    toast(essayMode ? '先把作文题目粘进来' : '先把中文原文导进来', 'err');
     $('source-text').focus();
     return;
   }
-  if (translation.length < 10) {
-    toast('译文还太短，先写完再来批改', 'err');
+  if (translation.length < (essayMode ? 40 : 10)) {
+    toast(essayMode ? '作文还太短，至少写完一段再来批改' : '译文还太短，先写完一两句再来批改', 'err');
     $('translation').focus();
     return;
   }
@@ -1516,7 +1518,11 @@ function setMode(mode, persist = true) {
   const writeTitle = document.querySelector('#card-write h2');
   if (writeTitle) writeTitle.textContent = t.inputLabel;
   $('translation').placeholder = t.inputPlaceholder;
-  $('btn-review').textContent = t.submit;
+
+  // 只能改按钮里那个 span。整块 textContent 赋值会把 .btn-spinner 一起冲掉，
+  // 之后 setBusy 找不到 .btn-label 就抛错，点批改会像卡住一样没有任何反馈
+  const reviewLabel = document.querySelector('#btn-review .btn-label');
+  if (reviewLabel) reviewLabel.textContent = t.submit;
 
   document.body.classList.toggle('mode-essay', m === 'essay');
 
