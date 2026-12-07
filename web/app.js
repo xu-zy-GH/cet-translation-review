@@ -72,16 +72,14 @@ function setBusy(busy) {
   btn.classList.toggle('busy', busy);
   const label = btn.querySelector('.btn-label');
   if (label) label.textContent = busy ? '批改中' : '开始批改';
-  if (!busy) {
-    $('stage-text').textContent = '';
-    $('stage-text').classList.remove('active');
-  }
+  if (!busy) setStage('');
 }
 
 function setStage(text) {
+  const bar = $('statusbar');
   const el = $('stage-text');
-  el.textContent = text;
-  el.classList.toggle('active', Boolean(text));
+  if (el) el.textContent = text || '';
+  if (bar) bar.classList.toggle('on', Boolean(text));
 }
 
 /* ---------- 流式 SSE（POST，需手动解析） ---------- */
@@ -1639,6 +1637,68 @@ function bindEvents() {
     scheduleSpell();
   });
   $('translation').addEventListener('scroll', syncMirrorScroll);
+
+  // ---------- 段落自动首行缩进 ----------
+  // textarea 没有段落概念，CSS text-indent 只作用于整块的第一行；
+  // 而镜像层一旦自己缩进，换行位置就和输入层错开，拼写波浪线会整体错位。
+  // 所以把缩进写进文本本身：两个全角空格，视觉上正好 2 字符宽。
+  const INDENT = '\u3000\u3000';
+
+  function withIndent(text) {
+    if (!text) return text;
+    return text.split('\n').map((line) => {
+      if (!line.trim()) return '';                    // 空行清干净，不留全角空格
+      if (/^[\s\u3000]/.test(line)) return line;      // 已有缩进就不重复加
+      return INDENT + line;
+    }).join('\n');
+  }
+
+  function insertAtCursor(ta, text) {
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    ta.setRangeText(text, start, end, 'end');
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  $('translation').addEventListener('keydown', (e) => {
+    // Shift+Enter 保留原样换行，方便临时不分段
+    if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+    const ta = e.target;
+
+    // 当前这一行本来就是空的（连续回车），新行也不再缩进，否则空行里会夹两枚全角空格
+    const before = ta.value.slice(0, ta.selectionStart);
+    const currentLine = before.slice(before.lastIndexOf('\n') + 1);
+
+    e.preventDefault();
+    insertAtCursor(ta, currentLine.trim() ? '\n' + INDENT : '\n');
+  });
+
+  // 空编辑器点进去就先摆好缩进，第一段不用等失焦才对齐
+  $('translation').addEventListener('focus', (e) => {
+    const ta = e.target;
+    if (ta.value === '') {
+      ta.value = INDENT;
+      ta.setSelectionRange(INDENT.length, INDENT.length);
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+
+  $('translation').addEventListener('paste', (e) => {
+    const text = e.clipboardData && e.clipboardData.getData('text/plain');
+    if (!text) return;
+    e.preventDefault();
+    insertAtCursor(e.target, withIndent(text));
+  });
+
+  // 离开输入框时统一整理一遍：兜住第一段、上次保存的草稿、以及粘贴进来的残缺缩进
+  $('translation').addEventListener('blur', (e) => {
+    const ta = e.target;
+    const fixed = withIndent(ta.value);
+    if (fixed !== ta.value) {
+      ta.value = fixed;
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
   $('btn-clear-source').addEventListener('click', () => {
     $('source-text').value = '';
     updateSourceCount();

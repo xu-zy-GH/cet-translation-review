@@ -57,6 +57,12 @@
   </nav>
 </header>
 
+<!-- 状态条：批改进度放在这里，收起右栏也看得见 -->
+<div class="statusbar" id="statusbar">
+  <span class="statusbar-dot" aria-hidden="true"></span>
+  <span class="statusbar-text" id="stage-text" role="status" aria-live="polite"></span>
+</div>
+
 <!-- ======================== 主体 ======================== -->
 <main class="workspace" id="workspace">
 
@@ -153,16 +159,15 @@
         <button type="button" class="tab" data-tab="chat" role="tab">
           问答<span class="dot" id="chat-dot" hidden></span>
         </button>
-        <div class="tabs-right">
-          <span class="stage" id="stage-text"></span>
-          <button type="button" class="btn-collapse" id="btn-collapse-right"
-                  aria-label="收起右栏" title="收起右栏，译文区占满全宽">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
-                 stroke="currentColor" stroke-width="2">
-              <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
+      <div class="tabs-right">
+        <button type="button" class="btn-collapse" id="btn-collapse-right"
+                aria-label="收起右栏" title="收起右栏，译文区占满全宽">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
       </div>
 
       <!-- 批改面板 -->

@@ -78,7 +78,8 @@ html, body {
 
 body {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  /* 顶栏 / 状态条 / 主体。状态条隐藏时是 display:none，这一行自动塌成 0 */
+  grid-template-rows: auto auto minmax(0, 1fr);
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -98,6 +99,51 @@ body {
   opacity: 0.045;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   状态条（批改进度）
+   ============================================================
+   原来放在右栏 tab 行里，收起右栏就跟着消失了。
+   挪到顶栏下方独立一行，折叠哪一栏都能看见。 */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* 不能用 display:none —— 那样它就不生成网格项，main 会被挤到 auto 行，
+     1fr 行空着，整页下半截变成空白。这里用高度折叠，始终占住那一行。 */
+  height: 0;
+  padding: 0 22px;
+  border-bottom: 0 solid var(--rule-2);
+  background: color-mix(in srgb, var(--red) 4%, var(--paper));
+  overflow: hidden;
+  transition: height var(--dur-fast) var(--ease),
+              border-bottom-width var(--dur-fast) var(--ease);
+}
+
+.statusbar.on {
+  height: 27px;
+  border-bottom-width: 1px;
+}
+
+.statusbar-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.statusbar-text {
+  font-size: var(--fs-xs);
+  color: var(--red);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ============================================================
