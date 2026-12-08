@@ -435,6 +435,8 @@ def _persist_review(level: str, source: str, translation: str, review: dict, mod
             },
             "dimensions": review.get("dimensions") or [],
             "segments": _clean_segments(review.get("segments"), translation),
+            "revised_full": review.get("revised_full") or "",
+            "revised_note": review.get("revised_note") or "",
             "sentence_rewrites": review.get("sentence_rewrites") or [],
             "grammar_notes": review.get("grammar_notes") or [],
             "phrases": review.get("phrases") or [],

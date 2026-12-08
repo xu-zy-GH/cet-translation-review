@@ -496,6 +496,8 @@ function renderResult(session) {
   const parts = [];
   parts.push(renderScore(session, score));
   parts.push(renderAnnotated(session, rv));
+  const revised = renderRevisedFull(session, rv);
+  if (revised) parts.push(revised);
   parts.push(renderNotes(rv));
   if ((rv.sentence_rewrites || []).length) parts.push(renderRewrites(rv.sentence_rewrites));
   if ((rv.grammar_notes || []).length) parts.push(renderGrammarNotes(rv.grammar_notes));
@@ -507,6 +509,25 @@ function renderResult(session) {
 
   bindNoteInteraction();
   renderChatForSession(session);
+}
+
+/* ---------- 修正版全文 ----------
+   不是范文，是把学生自己的文字改到合格：保留观点和段落骨架，只动有问题的地方。 */
+
+function renderRevisedFull(session, rv) {
+  const text = (rv.revised_full || '').trim();
+  if (!text) return '';
+
+  const paras = text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+  const body = paras.map((p) => `<p>${esc(p)}</p>`).join('');
+
+  return section('02', '修正版全文', `
+    <div class="revised" id="revised-full">${body}</div>
+    ${rv.revised_note ? `<p class="revised-note">${esc(rv.revised_note)}</p>` : ''}
+    <div class="revised-actions">
+      <button type="button" class="btn-text" id="btn-copy-revised">复制全文</button>
+      <span class="revised-hint">保留你的观点与结构，只修正语言</span>
+    </div>`);
 }
 
 /* ---------- 分节容器（可折叠） ---------- */
@@ -701,11 +722,28 @@ function renderNotes(rv, translation) {
     });
   });
 
-  return section('02', '逐条批注', cards.join(''));
+  return section('03', '逐条批注', cards.join(''));
 }
 
 function bindNoteInteraction() {
   const panel = $('review-content');
+
+  // 修正版全文的复制按钮（每次渲染都要重新绑，DOM 是重建的）
+  const copyBtn = $('btn-copy-revised');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const box = $('revised-full');
+      if (!box) return;
+      const text = [...box.querySelectorAll('p')].map((n) => n.textContent).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = '已复制';
+        setTimeout(() => { copyBtn.textContent = '复制全文'; }, 1600);
+      } catch (_) {
+        toast('复制失败，请手动选中文本', 'err');
+      }
+    });
+  }
   panel.querySelectorAll('.mk').forEach((mark) => {
     mark.addEventListener('click', () => {
       const si = mark.dataset.si;
@@ -921,7 +959,7 @@ function renderRewrites(list) {
       <p class="to">${esc(x.revised || '')}</p>
       ${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}
     </div>`).join('');
-  return section('03', '整句改写', items);
+  return section('04', '整句改写', items);
 }
 
 function renderGrammarNotes(list) {
@@ -932,7 +970,7 @@ function renderGrammarNotes(list) {
       ${g.example ? `<div class="eg">${esc(g.example)}</div>` : ''}
     </div>`).join('');
   // 语法讲解通常最长，默认折叠，避免把后面的词组挤到看不见
-  return section('04', '语法讲解', items);
+  return section('05', '语法讲解', items);
 }
 
 function renderPhrases(list) {
@@ -942,7 +980,7 @@ function renderPhrases(list) {
       <span class="en">${esc(p.en || '')}</span>
       ${p.note ? `<span class="hint">${esc(p.note)}</span>` : ''}
     </div>`).join('');
-  return section('05', '本题值得背的词组', `<div class="phrase-grid">${items}</div>`);
+  return section('06', '本题值得背的词组', `<div class="phrase-grid">${items}</div>`);
 }
 
 function renderVerdict(rv) {
@@ -959,7 +997,7 @@ function renderVerdict(rv) {
       ${steps.length ? `<ol class="next-steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
     </div>`;
 
-  return section('06', '总评', body);
+  return section('07', '总评', body);
 }
 
 /* ============================================================

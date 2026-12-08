@@ -723,6 +723,45 @@ body {
 .workspace.right-collapsed { grid-template-columns: minmax(0, 1fr); }
 .workspace.right-collapsed .col-right { display: none; }
 
+/* ---------- 修正版全文 ---------- */
+
+.revised {
+  font-family: var(--editor-font, "Times New Roman", serif);
+  font-size: var(--fs-body);
+  line-height: 1.95;
+  color: var(--ink);
+}
+
+.revised p {
+  margin: 0 0 0.8em;
+  /* 与编辑器里的段落缩进对齐，读写习惯一致 */
+  text-indent: 2em;
+}
+
+.revised p:last-child { margin-bottom: 0; }
+
+.revised-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.revised-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.revised-hint {
+  font-size: var(--fs-xs);
+  color: var(--ink-4);
+  letter-spacing: 0.02em;
+}
+
 /* ============================================================
    可折叠分节
    ============================================================ */
